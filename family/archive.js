@@ -333,7 +333,7 @@ function profile(id){
  const doyle=document.createElement('a')
  doyle.className='pill'
  doyle.href='#doyle'
- doyle.textContent='Check the Georgia postmaster story'
+ doyle.textContent='Read both Georgia appointment reports'
  doyle.onclick=()=>{modal.close();showAges('doyle')}
  $('#remember').parentElement.append(doyle)
  const records=document.createElement('a')

@@ -1,5 +1,10 @@
 const people={
-ross:['Burton Ross','Mom’s uncle and mentor','s','Charlene’s profile names her uncle Burton Ross, an Assemblies of God leader in Guyana. Bishop Burton Alphonso Ross Sr. of Mahaicony and Florence is a strong match. We’re still tracing the exact family connection.','kim'],
+bernice:['Bernice Camille Babbs','Bishop Ross’s wife','s','Bernice married Burton Alphonso Ross in 1962. His obituary calls her his “precious find.” Together they helped start and pastor about eight churches over more than fifty years, including New Life Assembly of God in Florence, South Carolina. We’re still tracing how this couple connects to Charlene’s parents.','ross'],
+andrew:['Burton Andrew Ross Jr.','Bishop Ross’s son','s','Andrew was the pastor at New Life in Florence when a fire destroyed the building in 2016. He remembered the seven people baptized there the day before. His father, Bishop Ross, had died three years earlier. Andrew’s account describes how much the congregation still missed him.','ross paul mark dexter'],
+paul:['Paul','Son in the Ross photograph','s','The Florence newspaper index names Paul with his father, the Rev. Burton Ross, and two brothers, Mark and Dexter. Their photograph appeared with a January 1988 story about a pastor from Guyana starting a local church. We have the caption description and are looking for the original page.','ross mark dexter andrew'],
+mark:['Mark','Son in the Ross photograph','s','Mark was one of three sons named in the Florence library’s description of a 1988 photograph with Burton Ross. The index gives first names but does not tell us where each son stood.','ross paul dexter andrew'],
+dexter:['Dexter','Son in the Ross photograph','s','The Florence Morning News index names Dexter with his father and brothers Paul and Mark. The photograph is listed on page 6A of the January 16, 1988 issue. The three sons in the caption represent just part of a family of eleven children.','ross paul mark andrew'],
+ross:['Burton Ross','Mom’s uncle and mentor','s','Charlene’s profile names her uncle Burton Ross, an Assemblies of God leader in Guyana. Bishop Burton Alphonso Ross Sr. of Mahaicony and Florence is a strong match. We’re still tracing the exact family connection.','kim bernice andrew paul mark dexter'],
 ear:['Earleen Simmons','Maternal grandmother','s','Kim’s mother in the Georgetown branch. We’re looking for how Earleen spelled her name and whether Simmons was her surname at birth.','kim'],
 unknown:['Name unknown','Maternal grandfather','s','A relative recalls the name Joseph, which could be a first name or surname. The family remembers a possible connection to the Guyana Defence Force. His identity and service remain open questions.','kim'],
 gwen:['Gwendolyn Williams','Paternal grandmother','w','Known as Gwen. Naomi’s daughter and Betty’s sister, she passed the Williams name to her son Darnell Keith.','naomi betty dad'],
@@ -35,12 +40,13 @@ const branches=[[],[
 ['Uncle Bud and Evelyn’s children','harvey ella brenda puttin'],
 ['Dad and his brother','dad jason'],['Storyteller','me']],
 [['Mom’s parents','ear unknown'],['Mom’s uncle · Family connection under study','ross'],['Mom and some of her siblings','kim deb mit troy'],['Storyteller','me']],
-[['Grandfather','larry'],['His son','dad'],['Storyteller','me']]]
+[['Grandfather','larry'],['His son','dad'],['Storyteller','me']],
+[['Charlene’s uncle · Strong match to Bishop Ross of Florence','ross bernice'],['Four of his eleven children named in local and church records','paul mark dexter andrew'],['His niece and mentee · Which parent connects them is still unknown','kim']]]
 function cards(ids){return '<div class="leaf">'+ids.map(id=>card(id)).join('')+'</div>'}
 function branch(i){return branches[i].map(([title,ids])=>'<div class="generation"><h3>'+title+'</h3>'+cards(ids.split(' '))+'</div>').join('')}
 const find=$('#find')
 function normalize(s){return s.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g,'')}
-const aliases={mit:"Mitchin O. Simmons Barbados",naomi:'Neomi Williams Anniston',ross:'Bishop Burton Alphonso Ross Sr. Guyana Florence',bud:'Uncle Bud William Williams Jr',gwen:'Gwen',kim:'Kim Charlene Simmons Kim Simmons Charlene Simmons Charlene Williams',dad:'Bishop Williams Dr Darnell K Williams Sr',me:'Darnell Jr Adrian Williams',mattie:'Mattie Williams',francis:'Mattie Frances',harvey:'Willie Harvey Williams',eve:'Aunt Evelyn',betty:'Aunt Betty',will:'Willie Williams Anniston Will Williams',puttin:'Puttin',larry:'veteran Vietnam'}
+const aliases={bernice:'Bernice Ross Bernice Camille Ross Babbs',andrew:'Andrew Ross Burton A Ross Jr',paul:'Paul Ross',mark:'Mark Ross',dexter:'Dexter Ross',mit:"Mitchin O. Simmons Barbados",naomi:'Neomi Williams Anniston',ross:'Bishop Burton Alphonso Ross Sr. Guyana Florence',bud:'Uncle Bud William Williams Jr',gwen:'Gwen',kim:'Kim Charlene Simmons Kim Simmons Charlene Simmons Charlene Williams',dad:'Bishop Williams Dr Darnell K Williams Sr',me:'Darnell Jr Adrian Williams',mattie:'Mattie Williams',francis:'Mattie Frances',harvey:'Willie Harvey Williams',eve:'Aunt Evelyn',betty:'Aunt Betty',will:'Willie Williams Anniston Will Williams',puttin:'Puttin',larry:'veteran Vietnam'}
 find.oninput=()=>{
  const q=normalize(find.value)
  if(!q){draw(0);return}
@@ -63,7 +69,7 @@ function show(html){
  modal.scrollTop=0
  $('#close').focus()
 }
-const sources={ross:'ross-records',larry:'service',unknown:'gdf',ear:'guiana',kim:'school',dad:'ministry-records',me:'ministry-records',gwen:'naomi',naomi:'naomi',betty:'naomi',bud:'bud',eve:'bud',harvey:'bud',ella:'bud',brenda:'bud',puttin:'bud',mattie:'mattie',francis:'francis',will:'check1950',mit:'mitchin',deb:'guiana',troy:'guiana'}
+const sources={bernice:'ross-records',andrew:'ross-records',paul:'ross-records',mark:'ross-records',dexter:'ross-records',ross:'ross-records',larry:'service',unknown:'gdf',ear:'guiana',kim:'school',dad:'ministry-records',me:'ministry-records',gwen:'naomi',naomi:'naomi',betty:'naomi',bud:'bud',eve:'bud',harvey:'bud',ella:'bud',brenda:'bud',puttin:'bud',mattie:'mattie',francis:'francis',will:'check1950',mit:'mitchin',deb:'guiana',troy:'guiana'}
 function reveal(key){
  const el=document.getElementById(key)
  if(!el)return

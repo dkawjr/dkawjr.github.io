@@ -1,5 +1,5 @@
 const people={
-bessie:['Bessie M. Hendrix','Will’s cousin in the 1920 census','w','Born in Georgia, Bessie lived with Will L. and Mattie Williams in Anniston. She and Mattie both earned wages as laundresses. Her index card calls her Will’s cousin. The cards give her age as 18 and the National Archives transcription gives 16. We’re still looking for their shared ancestors.','will'],
+bessie:['Bessie M. Hendrix','Will’s cousin in the 1920 census','w','Born in Georgia, Bessie lived with Will L. and Mattie Williams in Anniston. The census lists Alabama as the birthplace of both her parents. She and Mattie both earned wages as laundresses. Her index card calls her Will’s cousin. The cards give her age as 18 and the National Archives transcription gives 16. We’re still looking for their shared ancestors.','will'],
 bernice:['Bernice Camille Babbs','Bishop Ross’s wife','s','Bernice married Burton Alphonso Ross in 1962. His obituary calls her his “precious find.” Together they helped start and pastor about eight churches over more than fifty years, including New Life Assembly of God in Florence, South Carolina. We’re still tracing how this couple connects to Charlene’s parents.','ross'],
 andrew:['Burton Andrew Ross Jr.','Bishop Ross’s son','s','Andrew was the pastor at New Life in Florence when a fire destroyed the building in 2016. He remembered the seven people baptized there the day before. His father, Bishop Ross, had died three years earlier. Andrew’s account describes how much the congregation still missed him.','ross paul mark dexter'],
 paul:['Paul','Son in the Ross photograph','s','The Florence newspaper index names Paul with his father, the Rev. Burton Ross, and two brothers, Mark and Dexter. Their photograph appeared with a January 1988 story about a pastor from Guyana starting a local church. We have the caption description and are looking for the original page.','ross mark dexter andrew'],
@@ -158,6 +158,12 @@ function profile(id){
  census.className='pill'
  census.textContent='Read Bessie’s card'
  census.onclick=()=>modal.close()
+ const bee=document.createElement('a')
+ bee.href='#bee'
+ bee.className='pill'
+ bee.textContent='Compare Bee and Bessie'
+ bee.onclick=()=>modal.close()
+ $('#remember').parentElement.append(bee)
  $('#remember').parentElement.prepend(census)
  }
  if(['will','mattie','naomi','bud','francis'].includes(id)){

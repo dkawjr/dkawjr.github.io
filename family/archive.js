@@ -79,7 +79,7 @@ function reveal(key){
 }
 function profile(id){
  const [n,r,c,story,ids]=people[id]
- show('<div class="kicker">'+r+'</div><h2 id="title">'+n+'</h2><p>'+story+'</p><p class="kicker">Family connections</p><div class="actions">'+ids.split(' ').map(k=>'<button class="pill" data-id="'+k+'">'+people[k][0]+'</button>').join('')+'</div><div class="actions"><button class="pill solid" id="remember">Share a memory →</button></div>')
+ show('<div class="kicker">'+r+'</div><h2 id="title">'+n+'</h2><p>'+story+'</p><p class="kicker">Family connections</p><div class="actions">'+ids.split(' ').map(k=>'<button class="pill" data-id="'+k+'">'+people[k][0]+'</button>').join('')+'</div><div class="actions"><a class="pill solid" id="remember" href="https://family-archive-notes.dkawjr.chatgpt.site/" rel="noreferrer">Share a memory</a></div>')
  if(['will','mattie','naomi','bud','francis'].includes(id)){
  const cardLink=document.createElement('a')
  cardLink.href='#anniston'
@@ -156,7 +156,7 @@ function profile(id){
  sheet.onclick=()=>modal.close()
  $('#remember').parentElement.prepend(sheet)
  }
- $('#remember').onclick=()=>memory(n)
+ $('#remember').hash='about='+encodeURIComponent(n)
  if(sources[id]){
  const button=document.createElement('button')
  button.className='pill'
@@ -176,19 +176,6 @@ function profile(id){
 document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)profile(b.dataset.id)})
 $('#close').onclick=()=>modal.close()
 modal.onclick=e=>{if(e.target===modal&&e.clientX<modal.getBoundingClientRect().left)modal.close()}
-$('#share').onclick=()=>memory('')
-function memory(name){
- show('<div class="kicker">Our family archive</div><h2 id="title">Share a memory</h2><p>Write a story or correction, then send it to Darnell in your usual messaging app. Nothing is posted or saved here.</p><textarea aria-label="Your memory" rows="5" placeholder="Who was there? What do you remember?">'+(name?'About '+name+' — ':'')+'</textarea><div class="actions"><button class="pill solid" id="copy">Copy message</button>'+(navigator.share?'<button class="pill" id="send">Share via…</button>':'')+'</div><p role="status"></p>')
- const field=$('textarea'),msg=$('dialog [role=status]')
- async function send(copy){
-  if(!field.value.trim()||field.value.trim().endsWith('—')){msg.textContent='Add your memory first.';field.focus();return}
-  try{if(copy){await navigator.clipboard.writeText(field.value);msg.textContent='Copied. Paste it into a message to Darnell.'}else await navigator.share({text:field.value})}
-  catch(e){if(e.name!=='AbortError'){field.select();msg.textContent='Copy the selected text and send it to Darnell.'}}
- }
- $('#copy').onclick=()=>send(true)
- if($('#send'))$('#send').onclick=()=>send(false)
-}
-
 function route(){
  const key=location.hash.slice(1)
  if(key.startsWith('person-')&&Object.hasOwn(people,key.slice(7)))profile(key.slice(7))
@@ -196,5 +183,3 @@ function route(){
 }
 window.addEventListener('hashchange',route)
 route()
-
-$('#placeMemory').onclick=()=>memory('a place in our family story')

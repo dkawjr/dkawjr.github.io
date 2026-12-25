@@ -14,14 +14,14 @@ troy:['Troy Simmons','Mom’s sibling','s','Part of Kim’s large family. A phot
 naomi:['Naomi Williams','Great-grandmother','w','Mother of Gwendolyn and Betty. Family members remember her brother as Uncle Bud and her sister as Mattie Francis. The 1954 and 1955 Cleveland directories put a Naomi at the family’s 1950 address and list her work for the County Welfare Department. A 1974 listing for an office worker with the same employer may also be hers. A possible December 29, 1911 birthday fits her census age. A February 1978 notice mentions Betty. We’re checking whether both records belong to her.','mattie will gwen betty bud francis'],
 betty:['Betty','Great-aunt','w','Gwen’s sister and one of the family’s storytellers. Betty shared what she knew about Mattie Jenkins’s parents. We’re checking whether she was the Betty Lou named as a granddaughter in the 1950 household.','naomi gwen'],
 mattie:['Mattie Jenkins Williams','2nd great-grandmother','w','Family members remember her birth name as Jenkins. Two Cleveland notices appear to describe her January 1972 funeral. Her great-grandson Darnell remembers a childhood photograph with her.','will naomi bud francis'],
-will:['William Williams','2nd great-grandfather','w','Known as Willie. The family remembers him as Mattie’s husband and the father of Naomi, Willie Jr. and Mattie Francis. A strong 1950 Cleveland lead names Willie L. Williams, 70, with Mattie, Naomi, a younger Mattie and Betty Lou. The 1951 directory pairs William L. with Mattie. In 1954 she appears as his widow.','mattie naomi bud francis'],
-bud:['Willie Williams Jr.','Great-granduncle','w','Everyone called him Uncle Bud. His wife was Evelyn. The family remembers their children William Harvey, Ella, Brenda and a cousin known as Puttin’. Family testimony places Bud’s death in 1992. A likely match in Cleveland directories is William H., a steelworker married to Evelyn. In 1974 Willie H. and W. Harvey shared a home and worked at J&L Steel. The directory doesn’t identify Willie’s parents.','eve harvey ella brenda puttin naomi francis mattie will'],
+will:['William Williams','2nd great-grandfather','w','Known as Willie. An Anniston index card lists Will, 50, with all three children in 1930. The family remembers him as Mattie’s husband and the father of Naomi, Willie Jr. and Mattie Francis. A strong 1950 Cleveland lead names Willie L. Williams, 70, with Mattie, Naomi, a younger Mattie and Betty Lou. The 1951 directory pairs William L. with Mattie. In 1954 she appears as his widow.','mattie naomi bud francis'],
+bud:['Willie Williams Jr.','Great-granduncle','w','Everyone called him Uncle Bud. A 1930 Anniston record gives a younger age for Naomi’s brother than the Cleveland records suggest. His wife was Evelyn. The family remembers their children William Harvey, Ella, Brenda and a cousin known as Puttin’. Family testimony places Bud’s death in 1992. A likely match in Cleveland directories is William H., a steelworker married to Evelyn. In 1974 Willie H. and W. Harvey shared a home and worked at J&L Steel. The directory doesn’t identify Willie’s parents.','eve harvey ella brenda puttin naomi francis mattie will'],
 eve:['Evelyn','Great-grandaunt by marriage','w','Known as Aunt Evelyn. The family remembers her and Uncle Bud as the parents of William Harvey, Ella, Brenda and a fourth child remembered by a nickname. Two possible Cleveland entries differ on her middle initial, M. in 1954 and A. in 1974. Her birth surname is still unknown.','bud harvey ella brenda puttin'],
 harvey:['William Harvey Williams','First cousin twice removed','w','The family called him Harvey, his middle name. The messages use both William and Willie. In 1974 a W. Harvey Williams worked as a millwright at J&L Steel and shared an address with Willie H. and Evelyn. This looks like the family Darnell Keith remembers.','bud eve ella brenda puttin'],
 ella:['Ella','First cousin twice removed','w','One of Uncle Bud and Evelyn’s children. Darnell Keith remembers how close he was to Ella’s and Brenda’s children growing up.','bud eve harvey brenda puttin'],
 brenda:['Brenda','First cousin twice removed','w','Brenda is a cousin of Gwen and Betty. The family associates her branch with Cleveland. The 1974 directory lists a Brenda Williams, a typist for Urban Renewal, at the same home as Willie H., Evelyn and W. Harvey.','bud eve harvey ella puttin'],
 puttin:['Cousin Puttin’','First cousin twice removed','w','The nickname survived in the family story. We’re looking for the name this cousin used outside the family.','bud eve harvey ella brenda'],
-francis:['Mattie Francis Williams','Great-grandaunt','w','Naomi’s sister died young, according to family recollections. A daughter named Mattie, age 22, appears with Naomi in a likely 1950 census match. The census gives no middle name.','naomi bud mattie will']
+francis:['Mattie Francis Williams','Great-grandaunt','w','Naomi’s sister died young, according to family recollections. A daughter named Mattie, age 22, appears with Naomi in a likely 1950 census match. The 1950 census gives no middle name. The 1930 Anniston card lists Mattie F.','naomi bud mattie will']
 }
 const $=s=>document.querySelector(s),diagram=$('#diagram'),modal=$('#modal'),content=$('#content')
 function card(id,extra=''){
@@ -40,7 +40,7 @@ function cards(ids){return '<div class="leaf">'+ids.map(id=>card(id)).join('')+'
 function branch(i){return branches[i].map(([title,ids])=>'<div class="generation"><h3>'+title+'</h3>'+cards(ids.split(' '))+'</div>').join('')}
 const find=$('#find')
 function normalize(s){return s.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g,'')}
-const aliases={ross:'Bishop Burton Alphonso Ross Sr. Guyana Florence',bud:'Uncle Bud William Williams Jr',gwen:'Gwen',kim:'Kim Charlene Simmons Kim Simmons Charlene Simmons Charlene Williams',dad:'Bishop Williams Dr Darnell K Williams Sr',me:'Darnell Jr Adrian Williams',mattie:'Mattie Williams',francis:'Mattie Frances',harvey:'Willie Harvey Williams',eve:'Aunt Evelyn',betty:'Aunt Betty',will:'Willie Williams',puttin:'Puttin',larry:'veteran Vietnam'}
+const aliases={naomi:'Neomi Williams Anniston',ross:'Bishop Burton Alphonso Ross Sr. Guyana Florence',bud:'Uncle Bud William Williams Jr',gwen:'Gwen',kim:'Kim Charlene Simmons Kim Simmons Charlene Simmons Charlene Williams',dad:'Bishop Williams Dr Darnell K Williams Sr',me:'Darnell Jr Adrian Williams',mattie:'Mattie Williams',francis:'Mattie Frances',harvey:'Willie Harvey Williams',eve:'Aunt Evelyn',betty:'Aunt Betty',will:'Willie Williams Anniston Will Williams',puttin:'Puttin',larry:'veteran Vietnam'}
 find.oninput=()=>{
  const q=normalize(find.value)
  if(!q){draw(0);return}
@@ -74,6 +74,14 @@ function reveal(key){
 function profile(id){
  const [n,r,c,story,ids]=people[id]
  show('<div class="kicker">'+r+'</div><h2 id="title">'+n+'</h2><p>'+story+'</p><p class="kicker">Family connections</p><div class="actions">'+ids.split(' ').map(k=>'<button class="pill" data-id="'+k+'">'+people[k][0]+'</button>').join('')+'</div><div class="actions"><button class="pill solid" id="remember">Share a memory →</button></div>')
+ if(['will','mattie','naomi','bud','francis'].includes(id)){
+ const cardLink=document.createElement('a')
+ cardLink.href='#anniston'
+ cardLink.className='pill'
+ cardLink.textContent='Read the 1930 Anniston card'
+ cardLink.onclick=()=>modal.close()
+ $('#remember').parentElement.prepend(cardLink)
+ }
  if(['kim','dad','me'].includes(id)){
  const storyLink=document.createElement('a')
  storyLink.href='#ministry'

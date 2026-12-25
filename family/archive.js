@@ -81,6 +81,14 @@ function profile(id){
  read.onclick=()=>modal.close()
  $('#remember').parentElement.prepend(read)
  }
+ if(['bud','eve','harvey','brenda','ella','puttin'].includes(id)){
+ const sheet=document.createElement('a')
+ sheet.href='#second-home'
+ sheet.className='pill'
+ sheet.textContent='See the possible 1950 household'
+ sheet.onclick=()=>modal.close()
+ $('#remember').parentElement.prepend(sheet)
+ }
  $('#remember').onclick=()=>memory(n)
  if(sources[id]){
  const button=document.createElement('button')

@@ -283,6 +283,12 @@ function profile(id){
  $('#remember').parentElement.append(graduation)
  }
  if(id==='will'){
+ const oxford=document.createElement('a')
+ oxford.className='pill'
+ oxford.href='#oxford-brothers'
+ oxford.textContent='Compare the Oxford brothers'
+ oxford.onclick=()=>{modal.close();reveal('oxford-brothers')}
+ $('#remember').parentElement.prepend(oxford)
  const origins=document.createElement('a')
  origins.className='pill'
  origins.href='#will-origins'

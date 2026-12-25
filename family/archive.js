@@ -8,7 +8,7 @@ ross:['Burton Ross','Mom’s uncle and mentor','s','Charlene’s profile names h
 ear:['Earleen Simmons','Maternal grandmother','s','Kim’s mother in the Georgetown branch. We’re looking for how Earleen spelled her name and whether Simmons was her surname at birth.','kim'],
 unknown:['Name unknown','Maternal grandfather','s','A relative recalls the name Joseph, which could be a first name or surname. The family remembers a possible connection to the Guyana Defence Force. His identity and service remain open questions.','kim'],
 gwen:['Gwendolyn Williams','Paternal grandmother','w','Known as Gwen. Naomi’s daughter and Betty’s sister, she passed the Williams name to her son Darnell Keith.','naomi betty dad'],
-larry:['Larry Davis','Paternal grandfather','d','Darnell Keith’s birth father, according to family testimony. A 2025 profile of Darnell says his father fought in Vietnam and died in 2018. The article leaves him unnamed. We haven’t matched Larry to a military record.','dad'],
+larry:['Larry Davis','Paternal grandfather','d','Darnell Keith’s birth father, according to family testimony. Darnell spoke about his father’s Vietnam service in 2024. A 2025 profile reports his father died in 2018. Neither passage names him. We haven’t matched Larry to a military record.','dad'],
 kim:['Kim Charlene Williams','Mother','s','Born Kim Charlene Simmons in Georgetown, British Guiana. Charlene earned a theology diploma in Trinidad, a bachelor’s degree at Holmes in Greenville and a master’s at Indiana Wesleyan. She wrote Soul Quest and spoke in Barbados in 2019. Her uncle Burton Ross mentored her early in ministry. Known as Pastor Charlene, she married Darnell in 1993 and pastored with him in Columbus and Lima.','ear unknown ross deb mit troy dad me'],
 dad:['Darnell Keith Williams','Father','w','Gwen’s son remembers his great-grandmother Mattie and growing up close to his cousins. His recollections helped us trace the Williams surname through Gwen and Naomi. Born in Cleveland, he earned a pastoral ministry degree at Holmes, served with Charlene in Ohio, wrote Wings to Rise and became North Central University’s president in 2025.','gwen larry jason kim me'],
 me:['Darnell Keith Adrian Williams','Family storyteller','s','Also known as Adrian or Darnell Jr. Born in Columbus, Ohio. This archive began with questions about the people behind the family names, a few Ancestry screenshots and messages from Dad.','kim dad'],
@@ -118,6 +118,11 @@ function profile(id){
  project.textContent='See Darnell’s doctoral portrait'
  project.onclick=()=>modal.close()
  $('#remember').parentElement.prepend(project)
+ const voice=project.cloneNode()
+ voice.href='#chapel'
+ voice.textContent='Hear Darnell’s chapel talks'
+ voice.onclick=()=>{modal.close();reveal('chapel')}
+ project.before(voice)
  }
  if(id==='kim'){
  const program=document.createElement('a')

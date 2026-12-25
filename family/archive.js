@@ -94,7 +94,7 @@ const questions={
  puttin:'What was Puttin’s full name, and who gave him that nickname?',
  larry:'Does anyone remember Larry’s hometown or branch of service? Please leave out service numbers.',
  ear:'What surname did Earleen grow up with? Who used that name, and where did you hear or see it?',
- unknown:'How did Kim’s father sign his name? What did his family call him?',
+ unknown:'What did the family call Kim’s father? If you remember a uniform or letter, what year and unit name do you recall?',
  kim:'Who studied with Charlene in the Caribbean, and which year did they finish?',
  mit:'What name did Mitchin use at church? Which congregation or town do you remember?',
  deb:'Which brothers and sisters grew up together with Debbie in Georgetown?',

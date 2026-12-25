@@ -96,7 +96,7 @@ const questions={
  ear:'What surname did Earleen grow up with? Who were her parents or siblings?',
  unknown:'How did Kim’s father sign his name? What did his family call him?',
  kim:'Who studied with Charlene in the Caribbean, and which year did they finish?',
- mit:'What do you remember about Mitchin’s work or church community and where it took him?',
+ mit:'What name did Mitchin use at church? Which congregation or town do you remember?',
  deb:'Which brothers and sisters grew up together with Debbie in Georgetown?',
  troy:'Who can you name in an old photo of Troy and his siblings? Where was it taken?',
  ross:'Through which relative did Charlene know Burton as her uncle?',

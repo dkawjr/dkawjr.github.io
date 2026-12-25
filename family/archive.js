@@ -9,7 +9,7 @@ ear:['Earleen Simmons','Maternal grandmother','s','Kim’s mother in the Georget
 unknown:['Name unknown','Maternal grandfather','s','A relative recalls the name Joseph, which could be a first name or surname. The family remembers a possible connection to the Guyana Defence Force. His identity and service remain open questions.','kim'],
 gwen:['Gwendolyn Williams','Paternal grandmother','w','Known as Gwen. Naomi’s daughter and Betty’s sister, she passed the Williams name to her son Darnell Keith.','naomi betty dad'],
 larry:['Larry Davis','Paternal grandfather','d','Darnell Keith says he inherited his father’s middle name, Darnell. He names his father as Larry. Adrian supplied the surname Davis. Darnell also described his father’s Vietnam service. We haven’t verified the combined name against a military record.','dad'],
-kim:['Kim Charlene Williams','Mother','s','Born Kim Charlene Simmons in Georgetown, British Guiana. Charlene earned a theology diploma in Trinidad, a bachelor’s degree at Holmes in Greenville and a master’s at Indiana Wesleyan. Darnell recalls that their New Testament professor, Dr. Richard Waters, officiated their wedding. She wrote Soul Quest and spoke in Barbados in 2019. Her uncle Burton Ross mentored her early in ministry. Known as Pastor Charlene, she married Darnell in 1993 and pastored with him in Columbus and Lima.','ear unknown ross deb mit troy dad me'],
+kim:['Kim Charlene Williams','Mother','s','Born Kim Charlene Simmons in Georgetown, British Guiana. Charlene earned a theology diploma in Trinidad, a bachelor’s degree at Holmes in Greenville and a master’s at Indiana Wesleyan. Darnell recalls that their New Testament professor, Dr. Richard Waters, officiated their wedding. She wrote Soul Quest and spoke in Barbados in 2019. Her uncle Burton Ross mentored her early in ministry. Known as Pastor Charlene, she married Darnell in 1993 and pastored with him in Columbus and Lima. In 2025 North Central reported that she was teaching, working at its preaching institute and pursuing a doctorate.','ear unknown ross deb mit troy dad me'],
 dad:['Darnell Keith Williams','Father','w','Gwen’s son remembers his great-grandmother Mattie and growing up close to his cousins. His recollections helped us trace the Williams surname through Gwen and Naomi. He remembers Dr. Richard Waters as both their professor and the minister who married them. Born in Cleveland, he earned a pastoral ministry degree at Holmes, served with Charlene in Ohio, wrote Wings to Rise and became North Central University’s president in 2025.','gwen larry jason kim me'],
 me:['Darnell Keith Adrian Williams','Family storyteller','s','Also known as Adrian or Darnell Jr. Born in Columbus, Ohio. His mother’s 2019 conference biography mentions he was in college while his parents pastored in Lima. This archive began with questions about the people behind the family names, a few Ancestry screenshots and messages from Dad.','kim dad'],
 jason:['Jason Williams','Uncle · Dad’s brother','w','About five years younger than Darnell Keith. A message mentions an Uncle Jay. We’re checking whether that was Jason.','dad'],
@@ -179,6 +179,14 @@ function profile(id){
  button.textContent='Related records ↓'
  button.onclick=()=>{modal.close();reveal(sources[id])}
  $('#remember').after(button)
+ }
+ if(['dad','kim'].includes(id)){
+ const institute=document.createElement('a')
+ institute.className='pill'
+ institute.href='#institute'
+ institute.textContent='Teaching together in Minneapolis'
+ institute.onclick=()=>modal.close()
+ $('#remember').parentElement.append(institute)
  }
  if(['dad','kim','me'].includes(id)){
  const graduation=document.createElement('a')

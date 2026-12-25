@@ -5,7 +5,7 @@ unknown:['Name unknown','Maternal grandfather','s','A relative recalls the name 
 gwen:['Gwendolyn Williams','Paternal grandmother','w','Known as Gwen. Naomi’s daughter and Betty’s sister, she passed the Williams name to her son Darnell Keith.','naomi betty dad'],
 larry:['Larry Davis','Paternal grandfather','d','Darnell Keith’s birth father, according to family testimony. A 2025 profile of Darnell says his father fought in Vietnam and died in 2018. The article leaves him unnamed. We haven’t matched Larry to a military record.','dad'],
 kim:['Kim Charlene Williams','Mother','s','Born Kim Charlene Simmons in Georgetown, British Guiana. Charlene earned a theology diploma in Trinidad, a bachelor’s degree at Holmes in Greenville and a master’s at Indiana Wesleyan. She wrote Soul Quest and spoke in Barbados in 2019. Her uncle Burton Ross mentored her early in ministry. Known as Pastor Charlene, she married Darnell in 1993 and pastored with him in Columbus and Lima.','ear unknown ross deb mit troy dad me'],
-dad:['Darnell Keith Williams','Father','w','Gwen’s son remembers his great-grandmother Mattie and growing up close to his cousins. His recollections helped us trace the Williams surname through Gwen and Naomi. Born in Cleveland, he earned a pastoral ministry degree at Holmes, served with Charlene in Ohio and became North Central University’s president in 2025.','gwen larry jason kim me'],
+dad:['Darnell Keith Williams','Father','w','Gwen’s son remembers his great-grandmother Mattie and growing up close to his cousins. His recollections helped us trace the Williams surname through Gwen and Naomi. Born in Cleveland, he earned a pastoral ministry degree at Holmes, served with Charlene in Ohio, wrote Wings to Rise and became North Central University’s president in 2025.','gwen larry jason kim me'],
 me:['Darnell Keith Adrian Williams','Family storyteller','s','Also known as Adrian or Darnell Jr. Born in Columbus, Ohio. This archive began with questions about the people behind the family names, a few Ancestry screenshots and messages from Dad.','kim dad'],
 jason:['Jason Williams','Uncle · Dad’s brother','w','About five years younger than Darnell Keith. A message mentions an Uncle Jay. We’re checking whether that was Jason.','dad'],
 deb:['Debbie Thompson','Mom’s sibling','s','One of the siblings Kim’s family remembers. We would love to add a story about their childhood.','kim mit troy'],
@@ -89,6 +89,22 @@ function profile(id){
  storyLink.textContent='Follow the ministry years'
  storyLink.onclick=()=>modal.close()
  $('#remember').parentElement.prepend(storyLink)
+ }
+ if(['kim','dad'].includes(id)){
+ const shelf=document.createElement('a')
+ shelf.href='#books'
+ shelf.className='pill'
+ shelf.textContent='Explore both books'
+ shelf.onclick=()=>modal.close()
+ $('#remember').parentElement.prepend(shelf)
+ }
+ if(id==='dad'){
+ const project=document.createElement('a')
+ project.href='#adviser'
+ project.className='pill'
+ project.textContent='See Darnell’s doctoral portrait'
+ project.onclick=()=>modal.close()
+ $('#remember').parentElement.prepend(project)
  }
  if(id==='kim'){
  const program=document.createElement('a')

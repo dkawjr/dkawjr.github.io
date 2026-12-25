@@ -4,7 +4,7 @@ ear:['Earleen Simmons','Maternal grandmother','s','Kim’s mother in the Georget
 unknown:['Name unknown','Maternal grandfather','s','A relative recalls the name Joseph, which could be a first name or surname. The family remembers a possible connection to the Guyana Defence Force. His identity and service remain open questions.','kim'],
 gwen:['Gwendolyn Williams','Paternal grandmother','w','Known as Gwen. Naomi’s daughter and Betty’s sister, she passed the Williams name to her son Darnell Keith.','naomi betty dad'],
 larry:['Larry Davis','Paternal grandfather','d','Darnell Keith’s birth father, according to family testimony. A 2025 profile of Darnell says his father fought in Vietnam and died in 2018. The article leaves him unnamed. We haven’t matched Larry to a military record.','dad'],
-kim:['Kim Charlene Williams','Mother','s','Born Kim Charlene Simmons in Georgetown, British Guiana. Kim lived in Greenville, South Carolina and attended both Holmes College of the Bible and the West Indies School of Theology. Her uncle Burton Ross mentored her early in ministry. Known as Pastor Charlene, she married Darnell in 1993 and pastored with him in Columbus and Lima.','ear unknown ross deb mit troy dad me'],
+kim:['Kim Charlene Williams','Mother','s','Born Kim Charlene Simmons in Georgetown, British Guiana. Charlene earned a theology diploma in Trinidad, a bachelor’s degree at Holmes in Greenville and a master’s at Indiana Wesleyan. She wrote Soul Quest and spoke in Barbados in 2019. Her uncle Burton Ross mentored her early in ministry. Known as Pastor Charlene, she married Darnell in 1993 and pastored with him in Columbus and Lima.','ear unknown ross deb mit troy dad me'],
 dad:['Darnell Keith Williams','Father','w','Gwen’s son remembers his great-grandmother Mattie and growing up close to his cousins. His recollections helped us trace the Williams surname through Gwen and Naomi. Born in Cleveland, he earned a pastoral ministry degree at Holmes, served with Charlene in Ohio and became North Central University’s president in 2025.','gwen larry jason kim me'],
 me:['Darnell Keith Adrian Williams','Family storyteller','s','Also known as Adrian or Darnell Jr. Born in Columbus, Ohio. This archive began with questions about the people behind the family names, a few Ancestry screenshots and messages from Dad.','kim dad'],
 jason:['Jason Williams','Uncle · Dad’s brother','w','About five years younger than Darnell Keith. A message mentions an Uncle Jay. We’re checking whether that was Jason.','dad'],
@@ -81,6 +81,14 @@ function profile(id){
  storyLink.textContent='Follow the ministry years'
  storyLink.onclick=()=>modal.close()
  $('#remember').parentElement.prepend(storyLink)
+ }
+ if(id==='kim'){
+ const program=document.createElement('a')
+ program.href='#barbados'
+ program.className='pill'
+ program.textContent='See Charlene’s conference portrait'
+ program.onclick=()=>modal.close()
+ $('#remember').parentElement.prepend(program)
  }
  if(['naomi','mattie','francis','betty','will'].includes(id)){
  const read=document.createElement('a')

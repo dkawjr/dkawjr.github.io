@@ -1,9 +1,10 @@
 const people={
+ross:['Burton Ross','Mom’s uncle and mentor','s','Charlene’s profile names her uncle Burton Ross, an Assemblies of God leader in Guyana. Bishop Burton Alphonso Ross Sr. of Mahaicony and Florence is a strong match. We’re still tracing the exact family connection.','kim'],
 ear:['Earleen Simmons','Maternal grandmother','s','Kim’s mother in the Georgetown branch. We’re looking for how Earleen spelled her name and whether Simmons was her surname at birth.','kim'],
 unknown:['Name unknown','Maternal grandfather','s','A relative recalls the name Joseph, which could be a first name or surname. The family remembers a possible connection to the Guyana Defence Force. His identity and service remain open questions.','kim'],
 gwen:['Gwendolyn Williams','Paternal grandmother','w','Known as Gwen. Naomi’s daughter and Betty’s sister, she passed the Williams name to her son Darnell Keith.','naomi betty dad'],
-larry:['Larry Davis','Paternal grandfather','d','Darnell Keith’s birth father, according to family testimony. The family remembers Larry as a veteran and thinks he served in Vietnam. We have no verified service record yet. A hometown, middle initial or unit would help.','dad'],
-kim:['Kim Charlene Williams','Mother','s','Born Kim Charlene Simmons in Georgetown, British Guiana. Kim lived in Greenville, South Carolina and attended both Holmes College of the Bible and the West Indies School of Theology. Known as Pastor Charlene, she married Darnell in 1993 and pastored with him in Columbus and Lima.','ear unknown deb mit troy dad me'],
+larry:['Larry Davis','Paternal grandfather','d','Darnell Keith’s birth father, according to family testimony. A 2025 profile of Darnell says his father fought in Vietnam and died in 2018. The article leaves him unnamed. We haven’t matched Larry to a military record.','dad'],
+kim:['Kim Charlene Williams','Mother','s','Born Kim Charlene Simmons in Georgetown, British Guiana. Kim lived in Greenville, South Carolina and attended both Holmes College of the Bible and the West Indies School of Theology. Her uncle Burton Ross mentored her early in ministry. Known as Pastor Charlene, she married Darnell in 1993 and pastored with him in Columbus and Lima.','ear unknown ross deb mit troy dad me'],
 dad:['Darnell Keith Williams','Father','w','Gwen’s son remembers his great-grandmother Mattie and growing up close to his cousins. His recollections helped us trace the Williams surname through Gwen and Naomi. Born in Cleveland, he earned a pastoral ministry degree at Holmes, served with Charlene in Ohio and became North Central University’s president in 2025.','gwen larry jason kim me'],
 me:['Darnell Keith Adrian Williams','Family storyteller','s','Also known as Adrian or Darnell Jr. Born in Columbus, Ohio. This archive began with questions about the people behind the family names, a few Ancestry screenshots and messages from Dad.','kim dad'],
 jason:['Jason Williams','Uncle · Dad’s brother','w','About five years younger than Darnell Keith. A message mentions an Uncle Jay. We’re checking whether that was Jason.','dad'],
@@ -33,13 +34,13 @@ const branches=[[],[
 ['Naomi’s daughters','gwen betty'],
 ['Uncle Bud and Evelyn’s children','harvey ella brenda puttin'],
 ['Dad and his brother','dad jason'],['Storyteller','me']],
-[['Mom’s parents','ear unknown'],['Mom and some of her siblings','kim deb mit troy'],['Storyteller','me']],
+[['Mom’s parents','ear unknown'],['Mom’s uncle · Family connection under study','ross'],['Mom and some of her siblings','kim deb mit troy'],['Storyteller','me']],
 [['Grandfather','larry'],['His son','dad'],['Storyteller','me']]]
 function cards(ids){return '<div class="leaf">'+ids.map(id=>card(id)).join('')+'</div>'}
 function branch(i){return branches[i].map(([title,ids])=>'<div class="generation"><h3>'+title+'</h3>'+cards(ids.split(' '))+'</div>').join('')}
 const find=$('#find')
 function normalize(s){return s.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g,'')}
-const aliases={bud:'Uncle Bud William Williams Jr',gwen:'Gwen',kim:'Kim Charlene Simmons Kim Simmons Charlene Simmons Charlene Williams',dad:'Bishop Williams Dr Darnell K Williams Sr',me:'Darnell Jr Adrian Williams',mattie:'Mattie Williams',francis:'Mattie Frances',harvey:'Willie Harvey Williams',eve:'Aunt Evelyn',betty:'Aunt Betty',will:'Willie Williams',puttin:'Puttin',larry:'veteran Vietnam'}
+const aliases={ross:'Bishop Burton Alphonso Ross Sr. Guyana Florence',bud:'Uncle Bud William Williams Jr',gwen:'Gwen',kim:'Kim Charlene Simmons Kim Simmons Charlene Simmons Charlene Williams',dad:'Bishop Williams Dr Darnell K Williams Sr',me:'Darnell Jr Adrian Williams',mattie:'Mattie Williams',francis:'Mattie Frances',harvey:'Willie Harvey Williams',eve:'Aunt Evelyn',betty:'Aunt Betty',will:'Willie Williams',puttin:'Puttin',larry:'veteran Vietnam'}
 find.oninput=()=>{
  const q=normalize(find.value)
  if(!q){draw(0);return}
@@ -62,7 +63,7 @@ function show(html){
  modal.scrollTop=0
  $('#close').focus()
 }
-const sources={larry:'service',unknown:'gdf',ear:'guiana',kim:'school',dad:'ministry-records',me:'ministry-records',gwen:'naomi',naomi:'naomi',betty:'naomi',bud:'bud',eve:'bud',harvey:'bud',ella:'bud',brenda:'bud',puttin:'bud',mattie:'mattie',francis:'francis',will:'check1950',mit:'guiana',deb:'guiana',troy:'guiana'}
+const sources={ross:'ross-records',larry:'service',unknown:'gdf',ear:'guiana',kim:'school',dad:'ministry-records',me:'ministry-records',gwen:'naomi',naomi:'naomi',betty:'naomi',bud:'bud',eve:'bud',harvey:'bud',ella:'bud',brenda:'bud',puttin:'bud',mattie:'mattie',francis:'francis',will:'check1950',mit:'guiana',deb:'guiana',troy:'guiana'}
 function reveal(key){
  const el=document.getElementById(key)
  if(!el)return

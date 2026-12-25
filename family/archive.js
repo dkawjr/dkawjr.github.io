@@ -119,6 +119,14 @@ function profile(id){
  story.onclick=()=>modal.close()
  $('#remember').parentElement.prepend(story)
  }
+ if(['dad','me'].includes(id)){
+ const memory=document.createElement('a')
+ memory.href='#easter'
+ memory.className='pill'
+ memory.textContent='An Easter weekend with Dad'
+ memory.onclick=()=>modal.close()
+ $('#remember').parentElement.prepend(memory)
+ }
  if(id==='dad'){
  const project=document.createElement('a')
  project.href='#adviser'

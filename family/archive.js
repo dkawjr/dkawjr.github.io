@@ -19,7 +19,7 @@ troy:['Troy Simmons','Mom’s sibling','s','Part of Kim’s large family. A phot
 naomi:['Naomi Williams','Great-grandmother','w','Mother of Gwendolyn and Betty. In a 2021 chapel talk, Darnell Keith named Naomi as his grandmother. Family members remember her brother as Uncle Bud and her sister as Mattie Francis. The 1954 and 1955 Cleveland directories put a Naomi at the family’s 1950 address and list her work for the County Welfare Department. A 1974 listing for an office worker with the same employer may also be hers. A possible December 29, 1911 birthday fits her census age. A February 1978 notice mentions Betty. We’re checking whether both records belong to her.','mattie will gwen betty bud francis'],
 betty:['Betty','Great-aunt','w','Gwen’s sister and one of the family’s storytellers. Betty shared what she knew about Mattie Jenkins’s parents. We’re checking whether she was the Betty Lou named as a granddaughter in the 1950 household.','naomi gwen'],
 mattie:['Mattie Jenkins Williams','2nd great-grandmother','w','Family members remember her birth name as Jenkins. The 1910 census helps rule out another Mattie, Freeman Jenkins’s wife, who was about 16 years older. Two Cleveland notices appear to describe her January 1972 funeral. Her great-grandson Darnell remembers a childhood photograph with her.','will naomi bud francis'],
-will:['William Williams','2nd great-grandfather','w','Known as Willie. A 1920 transcription names Will L., 44, in Anniston’s Ward 6. An Anniston index card lists Will, 50, with all three children in 1930. The family remembers him as Mattie’s husband and the father of Naomi, Willie Jr. and Mattie Francis. A strong 1950 Cleveland lead names Willie L. Williams, 70, with Mattie, Naomi, a younger Mattie and Betty Lou. The 1951 directory pairs William L. with Mattie. In 1954 she appears as his widow.','mattie naomi bud francis'],
+will:['William Williams','2nd great-grandfather','w','Known as Willie. A 1920 transcription names Will L., 44, in Anniston’s Ward 6. An Anniston index card lists Will, 50, with all three children in 1930. The family remembers him as Mattie’s husband and the father of Naomi, Willie Jr. and Mattie Francis. A strong 1950 Cleveland lead names Willie L. Williams, 70, with Mattie, Naomi, a younger Mattie and Betty Lou. The 1951 directory pairs William L. with Mattie. In 1954 she appears as his widow. The military cards for John Williams leave Willie’s parentage unresolved.','mattie naomi bud francis'],
 bud:['Willie Williams Jr.','Great-granduncle','w','Everyone called him Uncle Bud. A 1930 Anniston record gives a younger age for Naomi’s brother than the Cleveland records suggest. His wife was Evelyn. The family remembers their children William Harvey, Ella, Brenda and a cousin known as Puttin’. Family testimony places Bud’s death in 1992. A likely match in Cleveland directories is William H., a steelworker married to Evelyn. In 1974 Willie H. and W. Harvey shared a home and worked at J&L Steel. The directory doesn’t identify Willie’s parents.','eve harvey ella brenda puttin naomi francis mattie will'],
 eve:['Evelyn','Great-grandaunt by marriage','w','Known as Aunt Evelyn. The family remembers her and Uncle Bud as the parents of William Harvey, Ella, Brenda and a fourth child remembered by a nickname. Two possible Cleveland entries differ on her middle initial, M. in 1954 and A. in 1974. Her birth surname is still unknown.','bud harvey ella brenda puttin'],
 harvey:['William Harvey Williams','First cousin twice removed','w','The family called him Harvey, his middle name. The messages use both William and Willie. In 1974 a W. Harvey Williams worked as a millwright at J&L Steel and shared an address with Willie H. and Evelyn. This looks like the family Darnell Keith remembers.','bud eve ella brenda puttin'],
@@ -179,6 +179,14 @@ function profile(id){
  button.textContent='Related records ↓'
  button.onclick=()=>{modal.close();reveal(sources[id])}
  $('#remember').after(button)
+ }
+ if(id==='will'){
+ const records=document.createElement('a')
+ records.className='pill'
+ records.href='#war1812'
+ records.textContent='John Williams and the War of 1812'
+ records.onclick=()=>{modal.close();reveal('war1812')}
+ $('#remember').parentElement.append(records)
  }
  const link=document.createElement('button')
  link.className='pill'

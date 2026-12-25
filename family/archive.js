@@ -1,4 +1,5 @@
 const people={
+bessie:['Bessie M. Hendrix','Will’s cousin in the 1920 census','w','Born in Georgia, Bessie lived with Will L. and Mattie Williams in Anniston. Her index card calls her Will’s cousin. The cards give her age as 18 and the National Archives transcription gives 16. We’re still looking for their shared ancestors.','will'],
 bernice:['Bernice Camille Babbs','Bishop Ross’s wife','s','Bernice married Burton Alphonso Ross in 1962. His obituary calls her his “precious find.” Together they helped start and pastor about eight churches over more than fifty years, including New Life Assembly of God in Florence, South Carolina. We’re still tracing how this couple connects to Charlene’s parents.','ross'],
 andrew:['Burton Andrew Ross Jr.','Bishop Ross’s son','s','Andrew was the pastor at New Life in Florence when a fire destroyed the building in 2016. He remembered the seven people baptized there the day before. His father, Bishop Ross, had died three years earlier. Andrew’s account describes how much the congregation still missed him.','ross paul mark dexter'],
 paul:['Paul','Son in the Ross photograph','s','The Florence newspaper index names Paul with his father, the Rev. Burton Ross, and two brothers, Mark and Dexter. Their photograph appeared with a January 1988 story about a pastor from Guyana starting a local church. We have the caption description and are looking for the original page.','ross mark dexter andrew'],
@@ -18,8 +19,8 @@ mit:['Mitchin Simmons','Mom’s sibling','s','Kim’s sibling. Two church public
 troy:['Troy Simmons','Mom’s sibling','s','Part of Kim’s large family. A photo with the siblings’ names would help fill in this branch.','kim deb mit'],
 naomi:['Naomi Williams','Great-grandmother','w','Mother of Gwendolyn and Betty. In a 2021 chapel talk, Darnell Keith named Naomi as his grandmother. Family members remember her brother as Uncle Bud and her sister as Mattie Francis. The 1954 and 1955 Cleveland directories put a Naomi at the family’s 1950 address and list her work for the County Welfare Department. A 1974 listing for an office worker with the same employer may also be hers. A possible December 29, 1911 birthday fits her census age. A February 1978 notice mentions Betty. We’re checking whether both records belong to her.','mattie will gwen betty bud francis'],
 betty:['Betty','Great-aunt','w','Gwen’s sister and one of the family’s storytellers. Betty shared what she knew about Mattie Jenkins’s parents. A granddaughter called Betty Lou was already twelve in the spring of 1950. The ages are close to the family’s recollection, but we still need a record linking her to Gwen.','naomi gwen'],
-mattie:['Mattie Jenkins Williams','2nd great-grandmother','w','Family members remember her birth name as Jenkins. The 1910 census helps rule out another Mattie, Freeman Jenkins’s wife, who was about 16 years older. Two Cleveland notices appear to describe her January 1972 funeral. Her great-grandson Darnell remembers a childhood photograph with her.','will naomi bud francis'],
-will:['William Williams','2nd great-grandfather','w','Known as Willie. A 1920 transcription names Will L., 44, in Anniston’s Ward 6. An Anniston index card lists Will, 50, with all three children in 1930. The family remembers him as Mattie’s husband and the father of Naomi, Willie Jr. and Mattie Francis. A strong 1950 Cleveland lead names Willie L. Williams, 70, with Mattie, Naomi, a younger Mattie and Betty Lou. The 1951 directory pairs William L. with Mattie. In 1954 she appears as his widow. The military cards for John Williams leave Willie’s parentage unresolved.','mattie naomi bud francis'],
+mattie:['Mattie Jenkins Williams','2nd great-grandmother','w','Family members remember her birth name as Jenkins. The 1920 household gives Alabama as her father’s birthplace and Georgia as her mother’s. The 1910 census helps rule out another Mattie, Freeman Jenkins’s wife, who was about 16 years older. Two Cleveland notices appear to describe her January 1972 funeral. Her great-grandson Darnell remembers a childhood photograph with her.','will naomi bud francis'],
+will:['William Williams','2nd great-grandfather','w','Known as Willie. The 1920 census lists Will L., 44, in Anniston with his wife, two children and a cousin, Bessie M. Hendrix. An Anniston index card lists Will, 50, with all three children in 1930. The family remembers him as Mattie’s husband and the father of Naomi, Willie Jr. and Mattie Francis. A strong 1950 Cleveland lead names Willie L. Williams, 70, with Mattie, Naomi, a younger Mattie and Betty Lou. The 1951 directory pairs William L. with Mattie. In 1954 she appears as his widow. The military cards for John Williams leave Willie’s parentage unresolved.','mattie naomi bud francis bessie'],
 bud:['Willie Williams Jr.','Great-granduncle','w','Everyone called him Uncle Bud. A 1930 Anniston record gives a younger age for Naomi’s brother than the Cleveland records suggest. His wife was Evelyn. The family remembers their children William Harvey, Ella, Brenda and a cousin known as Puttin’. Family testimony places Bud’s death in 1992. A likely match in Cleveland directories is William H., a steelworker married to Evelyn. In 1974 Willie H. and W. Harvey shared a home and worked at J&L Steel. The directory doesn’t identify Willie’s parents.','eve harvey ella brenda puttin naomi francis mattie will'],
 eve:['Evelyn','Great-grandaunt by marriage','w','Known as Aunt Evelyn. The family remembers her and Uncle Bud as the parents of William Harvey, Ella, Brenda and a fourth child remembered by a nickname. Two possible Cleveland entries differ on her middle initial, M. in 1954 and A. in 1974. Her birth surname is still unknown.','bud harvey ella brenda puttin'],
 harvey:['William Harvey Williams','First cousin twice removed','w','The family called him Harvey, his middle name. The messages use both William and Willie. In 1974 a W. Harvey Williams worked as a millwright at J&L Steel and shared an address with Willie H. and Evelyn. This looks like the family Darnell Keith remembers.','bud eve ella brenda puttin'],
@@ -38,7 +39,7 @@ const branches=[[],[
 ['Their children and Aunt Evelyn','naomi francis bud eve'],
 ['Naomi’s daughters','gwen betty'],
 ['Uncle Bud and Evelyn’s children','harvey ella brenda puttin'],
-['Dad and his brother','dad jason'],['Storyteller','me']],
+['Will’s cousin in Anniston · 1920','bessie'],['Dad and his brother','dad jason'],['Storyteller','me']],
 [['Mom’s parents','ear unknown'],['Mom’s uncle · Family connection under study','ross'],['Mom and some of her siblings','kim deb mit troy'],['Storyteller','me']],
 [['Grandfather','larry'],['His son','dad'],['Storyteller','me']],
 [['Charlene’s uncle · Strong match to Bishop Ross of Florence','ross bernice'],['Four of his eleven children named in local and church records','paul mark dexter andrew'],['His niece and mentee · Which parent connects them is still unknown','kim']]]
@@ -46,7 +47,7 @@ function cards(ids){return '<div class="leaf">'+ids.map(id=>card(id)).join('')+'
 function branch(i){return branches[i].map(([title,ids])=>'<div class="generation"><h3>'+title+'</h3>'+cards(ids.split(' '))+'</div>').join('')}
 const find=$('#find')
 function normalize(s){return s.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g,'')}
-const aliases={bernice:'Bernice Ross Bernice Camille Ross Babbs',andrew:'Andrew Ross Burton A Ross Jr',paul:'Paul Ross',mark:'Mark Ross',dexter:'Dexter Ross',mit:"Mitchin O. Simmons Barbados",naomi:'Neoma Neomi Williams Anniston Oxanna',ross:'Bishop Burton Alphonso Ross Sr. Guyana Florence',bud:'Uncle Bud William Williams Jr',gwen:'Gwen',kim:'Kim Charlene Simmons Kim Simmons Charlene Simmons Charlene Williams',dad:'Bishop Williams Dr Darnell K Williams Sr',me:'Darnell Jr Adrian Williams',mattie:'Mattie Williams',francis:'Mattie Frances',harvey:'Willie Harvey Williams',eve:'Aunt Evelyn',betty:'Aunt Betty',will:'Willie Williams Anniston Will Williams',puttin:'Puttin',larry:'Larry Darnell Davis veteran Vietnam'}
+const aliases={bessie:'Hendricks Bessie Hendrix Anniston',bernice:'Bernice Ross Bernice Camille Ross Babbs',andrew:'Andrew Ross Burton A Ross Jr',paul:'Paul Ross',mark:'Mark Ross',dexter:'Dexter Ross',mit:"Mitchin O. Simmons Barbados",naomi:'Neoma Neomi Williams Anniston Oxanna',ross:'Bishop Burton Alphonso Ross Sr. Guyana Florence',bud:'Uncle Bud William Williams Jr',gwen:'Gwen',kim:'Kim Charlene Simmons Kim Simmons Charlene Simmons Charlene Williams',dad:'Bishop Williams Dr Darnell K Williams Sr',me:'Darnell Jr Adrian Williams',mattie:'Mattie Williams',francis:'Mattie Frances',harvey:'Willie Harvey Williams',eve:'Aunt Evelyn',betty:'Aunt Betty',will:'Willie Williams Anniston Will Williams',puttin:'Puttin',larry:'Larry Darnell Davis veteran Vietnam'}
 find.oninput=()=>{
  const q=normalize(find.value)
  if(!q){draw(0);return}
@@ -69,7 +70,7 @@ function show(html){
  modal.scrollTop=0
  $('#close').focus()
 }
-const sources={bernice:'ross-records',andrew:'ross-records',paul:'ross-records',mark:'ross-records',dexter:'ross-records',ross:'ross-records',larry:'service',unknown:'gdf',ear:'guiana',kim:'school',dad:'ministry-records',me:'ministry-records',gwen:'naomi',naomi:'naomi',betty:'naomi',bud:'bud',eve:'bud',harvey:'bud',ella:'bud',brenda:'bud',puttin:'bud',mattie:'mattie',francis:'francis',will:'check1950',mit:'mitchin',deb:'guiana',troy:'guiana'}
+const sources={bessie:'will-index',bernice:'ross-records',andrew:'ross-records',paul:'ross-records',mark:'ross-records',dexter:'ross-records',ross:'ross-records',larry:'service',unknown:'gdf',ear:'guiana',kim:'school',dad:'ministry-records',me:'ministry-records',gwen:'naomi',naomi:'naomi',betty:'naomi',bud:'bud',eve:'bud',harvey:'bud',ella:'bud',brenda:'bud',puttin:'bud',mattie:'mattie',francis:'francis',will:'check1950',mit:'mitchin',deb:'guiana',troy:'guiana'}
 function reveal(key){
  const el=document.getElementById(key)
  if(!el)return
@@ -80,6 +81,14 @@ function reveal(key){
 function profile(id){
  const [n,r,c,story,ids]=people[id]
  show('<div class="kicker">'+r+'</div><h2 id="title">'+n+'</h2><p>'+story+'</p><p class="kicker">Family connections</p><div class="actions">'+ids.split(' ').map(k=>'<button class="pill" data-id="'+k+'">'+people[k][0]+'</button>').join('')+'</div><div class="actions"><a class="pill solid" id="remember" href="https://family-archive-notes.dkawjr.chatgpt.site/" rel="noreferrer">Share a memory</a></div>')
+ if(id==='bessie'){
+ const census=document.createElement('a')
+ census.href='#bessie'
+ census.className='pill'
+ census.textContent='Read Bessie’s card'
+ census.onclick=()=>modal.close()
+ $('#remember').parentElement.prepend(census)
+ }
  if(['will','mattie','naomi','bud','francis'].includes(id)){
  const cardLink=document.createElement('a')
  cardLink.href='#anniston'

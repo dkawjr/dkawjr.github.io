@@ -105,7 +105,7 @@ const questions={
  paul:'Does anyone have the January 1988 newspaper clipping with Paul, his brothers and their father?',
  mark:'What do you remember about Mark and his brothers in Florence?',
  dexter:'Who remembers the day Dexter and his brothers were photographed for the newspaper?',
- dad:'Who remembers Darnell and Charlene at Holmes? Which classmates or teachers were there?',
+ dad:'What do you remember about graduation day at Holmes? Do you have a program or a copy of the college magazine, Truth in Love?',
  jason:'Who did the family call Uncle Jay? What do you remember about him and Darnell growing up?',
  me:'Which family story should Adrian hear next, and who first told it to you?'
 }

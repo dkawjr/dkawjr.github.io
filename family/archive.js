@@ -79,7 +79,7 @@ function reveal(key){
  el.querySelector('summary').focus({preventScroll:true})
 }
 const questions={
- will:'What did the L in Will’s name stand for? Do you remember the name of a brother or sister?',
+ will:'What did the L in Will’s name stand for? Where did he live or work before the family appeared in Anniston in 1920?',
  mattie:'What did Aunt Betty say about Mattie’s parents? Even a first name or the town they lived in would help.',
  bessie:'How were Bessie and Will cousins? Which relatives did they visit in Georgia?',
  naomi:'Who went to Cleveland first? What do you remember about Naomi’s work or the family home on Scovill Avenue?',

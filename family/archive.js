@@ -82,7 +82,7 @@ const questions={
  will:'What did the L in Will’s name stand for? Where did he live or work before the family appeared in Anniston in 1920?',
  mattie:'What did Aunt Betty say about Mattie’s parents? Even a first name or the town they lived in would help.',
  bessie:'How were Bessie and Will cousins? Which relatives did they visit in Georgia?',
- naomi:'Who went to Cleveland first? What do you remember about Naomi’s work or the family home on Scovill Avenue?',
+ naomi:'Who went to Cleveland first? What do you remember about Woodland Avenue or the family home on Scovill Avenue?',
  francis:'How did Mattie Francis sign her name? Does anyone remember where she was buried?',
  gwen:'What’s something Gwen used to say? Do you remember a lesson she taught you?',
  betty:'What name did Betty use as an adult? Do you remember a program or family notice that names both sisters?',
@@ -127,6 +127,14 @@ function profile(id){
   members.textContent='The first two members'
   members.onclick=()=>modal.close()
   $('#remember').parentElement.append(members)
+ }
+ if(id==='naomi'||id==='bud'){
+  const home=document.createElement('a')
+  home.className='pill'
+  home.href='#woodland'
+  home.textContent='The Woodland Avenue clue'
+  home.onclick=()=>modal.close()
+  $('#remember').parentElement.append(home)
  }
  if(id==='naomi'||id==='francis'){
   const work=document.createElement('a')

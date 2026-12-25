@@ -45,10 +45,31 @@ dialog::backdrop{background:#062821a6}#close{position:absolute;right:14px;top:12
 .books small{display:block;color:#f3bf8d;margin:17px 0 0;font-size:13px}
 .books a{font-size:14px}
 #chapel .year{max-width:700px;padding:14px 0}#chapel .year summary{font-size:21px;color:#246355}#chapel .recording{display:grid;grid-template-columns:4em 1fr auto;align-items:center;gap:9px;margin:0;padding:13px 0;border-bottom:1px dotted #c2b697;text-decoration:none}#chapel .recording span{font-size:13px;font-variant-numeric:tabular-nums;color:#38554d}#chapel .recording b{font-weight:550;text-decoration:underline;text-underline-offset:4px}#chapel .recording:hover{background:#f1e8d8}
-.namepath{margin:21px 0;border-left:2px solid #f1b981;padding-left:18px;display:grid;gap:16px;font:clamp(21px,3vw,32px)/1.13 var(--serif)}.namepath small{display:block;font:600 10px/2 system-ui;letter-spacing:.16em;text-transform:uppercase;color:#c4d6cd}.namepath i{color:#f4bf87}</style></head>
+.namepath{margin:21px 0;border-left:2px solid #f1b981;padding-left:18px;display:grid;gap:16px;font:clamp(21px,3vw,32px)/1.13 var(--serif)}.namepath small{display:block;font:600 10px/2 system-ui;letter-spacing:.16em;text-transform:uppercase;color:#c4d6cd}.namepath i{color:#f4bf87}html{scroll-padding-bottom:100px}
+#contribute{display:flex;align-items:center;justify-content:space-between;gap:22px;background:#f0e6d3;border-bottom:1px solid var(--rule);padding:26px max(6%,(100% - 1200px)/2)}
+#contribute h2{font-size:clamp(29px,3vw,39px)}
+#contribute p{max-width:59ch;margin-top:8px;font-size:17px}
+.joinActions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.joinActions .pill{font-size:16px;min-height:50px}
+#helpDock:not([hidden]){display:flex;align-items:center;position:fixed;bottom:max(12px,env(safe-area-inset-bottom));right:3%;background:#fffaf0;color:#113e37;border:1px solid #b3a992;border-radius:22px;z-index:30;box-shadow:0 3px 22px #102e2840;max-width:94vw;padding:5px;gap:5px;font-weight:650;font-size:16px;text-align:center;line-height:1.25}
+#helpDock :is(button,a,span){padding:12px;min-height:46px;border-radius:17px;text-decoration:none;display:flex;align-items:center;justify-content:center}
+#helpDock a,#helpDock #cancelFix{background:#123e39;color:#fffaf0}
+#helpDock:not(.picking) :is(span,#cancelFix),#helpDock.picking :is(a,#pickFix){display:none}
+#helpDock.picking{background:#ffedc8;border-color:#934520}
+.choosing :is(main,header,footer,.hero) *{cursor:crosshair}
+.choosing :is(p,img,h1,h2,h3,summary,a,td,button):hover{outline:3px solid #ca713d}
+body .fixLink{border:0;background:transparent;padding:0;cursor:pointer;font:650 16px/1.25 system-ui;display:flex;align-items:center;width:fit-content;min-height:44px;margin:2px 0 8px;color:inherit;text-decoration:underline;text-underline-offset:4px}
+.fixLink:before{content:'✎';font-size:21px;margin-right:7px}
+footer{padding-bottom:calc(98px + env(safe-area-inset-bottom))}
+@media(max-width:900px){#contribute{display:block;padding:22px 6%}.joinActions{margin-top:16px;justify-content:flex-start}}
+@media(max-width:490px){.joinActions .pill{width:100%;justify-content:center}#helpDock:not([hidden]){left:3%;justify-content:space-around}#helpDock :is(button,a,span){padding-inline:9px;flex:1}#helpDock.picking span{flex:2}}
+</style></head>
 <body id="top"><header><a class="brand" href="#top"><svg viewBox="0 0 42 44" fill="currentColor" aria-hidden="true"><path d="M20 38V19h2v19l11 4H9zM21 31 5 20l16 8 15-11-14 15z"/><ellipse cx="21" cy="10" rx="4" ry="9"/><ellipse cx="11" cy="15" rx="4" ry="9" transform="rotate(-40 11 15)"/><ellipse cx="31" cy="13" rx="4" ry="9" transform="rotate(40 31 13)"/><ellipse cx="8" cy="28" rx="7" ry="3" transform="rotate(25 8 28)"/><ellipse cx="34" cy="27" rx="8" ry="3" transform="rotate(-25 34 27)"/></svg>The Family Archive</a>
 <nav><a href="#tree">Family tree</a><a href="#stories">Our stories</a><a href="#places">Places</a><a href="#records">Records</a></nav><a class="pill" id="share" href="https://family-archive-notes.dkawjr.chatgpt.site/" rel="noreferrer">Share a memory</a></header>
 <div class="hero"><div class="kicker">Williams &nbsp; · &nbsp; Simmons &nbsp; · &nbsp; Davis</div><h1>Our <i>Roots</i></h1><p>From Georgetown to Cleveland, the stories of the people who came before us.</p><a class="pill solid" href="#tree">Explore the tree <span>↓</span></a></div>
+<aside id="contribute" aria-label="Help tell our story"><div><h2>What do you remember?</h2><p>Tell us in your own words. Talk or type about everyone you remember, in any order. We’ll organize your story and check the details.</p></div>
+<div class="joinActions"><a class="pill solid" id="tellStory" rel="noreferrer" href="https://family-archive-notes.dkawjr.chatgpt.site/#action=story">Tell your story →</a><button class="pill" id="pickHere">Suggest a correction</button></div></aside>
+<div id="helpDock" hidden><a href="https://family-archive-notes.dkawjr.chatgpt.site/#action=story" rel="noreferrer">Tell your story</a><button id="pickFix">Suggest a fix</button><span role="status">Tap the text or picture to correct</span><button id="cancelFix">Cancel</button></div>
 <main><section id="tree"><div class="kicker">01 &nbsp; / &nbsp; Generations</div><div class="heading"><h2>The family tree</h2><div class="group" role="group" aria-label="Family branch"><button aria-pressed="true">Overview</button><button aria-pressed="false">Williams</button><button aria-pressed="false">Simmons</button><button aria-pressed="false">Davis</button><button aria-pressed="false">Ross</button></div></div>
 <p class="hint">Choose a person to read their story. Relationships are shown from Darnell Keith Adrian’s perspective. The Ross tab follows Charlene’s uncle Burton from Guyana to Florence, South Carolina.</p><div class="lookup"><input id="find" type="search" aria-label="Find someone" placeholder="Search names or nicknames" autocomplete="off"><span role="status" id="count"></span></div><div id="diagram"></div><p class="aside">Family accounts are the starting point. Records help us check the details.</p></section>
 <section id="stories"><div class="kicker">02 &nbsp; / &nbsp; Family stories</div><div class="heading"><h2>Through the years</h2><a href="#namesake">How Adrian got his name ↓</a></div>
@@ -552,4 +573,4 @@ dialog::backdrop{background:#062821a6}#close{position:absolute;right:14px;top:12
 </section></main>
 <footer><span>Compiled by Darnell Keith Adrian Williams · Imagined river landscape</span><a href="#top">Back to top ↑</a></footer>
 <dialog id="modal" aria-labelledby="title"><button id="close" aria-label="Close">×</button><div id="content"></div></dialog>
-<script src="archive.js?v=84"></script></body></html>
+<script src="archive.js?v=85"></script></body></html>

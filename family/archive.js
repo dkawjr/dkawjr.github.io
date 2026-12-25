@@ -373,7 +373,9 @@ function profile(id){
  question.textContent=questions[id]
  const actions=document.createElement('div')
  actions.className='actions'
- actions.append($('#remember'),link)
+ const fix=correction(n,'person-'+id)
+ fix.className='pill'
+ actions.append($('#remember'),fix,link)
  box.append(label,question,actions)
  content.querySelector('p').after(box)
 }
@@ -390,5 +392,70 @@ function route(){
  else if(key.startsWith('person-')&&Object.hasOwn(people,key.slice(7)))profile(key.slice(7))
  else if(document.getElementById(key)?.tagName==='DETAILS')reveal(key)
 }
+// Send only public page context in the fragment, never draft text.
+function correction(topic,ref,excerpt=''){
+ const a=document.createElement('a')
+ const args=new URLSearchParams({action:'fix',about:topic.slice(0,120),from:ref})
+ if(excerpt)args.set('line',excerpt.trim().slice(0,210))
+ a.href=$('#share').href+'#'+args
+ a.rel='noreferrer'
+ a.className='fixLink'
+ a.textContent='Suggest a correction'
+ a.setAttribute('aria-label','Suggest a correction for '+topic)
+ return a
+}
+function contextFor(node){
+ const person=node.closest('[data-id]')?.dataset.id
+ if(person&&Object.hasOwn(people,person))return [people[person][0],'person-'+person]
+ const area=node.closest('details,article.story,.album figure,section,.hero,footer,header')||document.body
+ const subject=area.querySelector('summary,h3,h2,figcaption .kicker,h1')?.textContent.trim()||'Family archive'
+ return [subject,area.closest('[id]')?.id||'top']
+}
+for(const area of document.querySelectorAll('article.story,details,.album figure,#family-table,#waters')){
+ const anchor=area.matches('details')?area.querySelector('summary'):area.querySelector('h3,figcaption,h2')
+ if(!anchor)continue
+ const target=correction(...contextFor(area))
+ const button=document.createElement('button')
+ button.type='button'
+ button.className='fixLink'
+ button.textContent=target.textContent
+ button.setAttribute('aria-label',target.getAttribute('aria-label'))
+ button.onclick=()=>{document.body.append(target);target.click();target.remove()}
+ if(anchor.matches('figcaption'))anchor.append(button)
+ else anchor.after(button)
+}
+const dock=$('#helpDock'),pick=$('#pickFix'),cancel=$('#cancelFix'),invite=$('#contribute')
+function dockPosition(){
+ dock.hidden=!dock.classList.contains('picking')&&invite.getBoundingClientRect().bottom>0
+}
+function picking(value){
+ dock.classList.toggle('picking',value)
+ document.body.classList.toggle('choosing',value)
+ dockPosition()
+ if(value)cancel.focus({preventScroll:true})
+ else if(!dock.hidden)pick.focus({preventScroll:true})
+ else $('#pickHere').focus({preventScroll:true})
+}
+pick.onclick=$('#pickHere').onclick=()=>picking(true)
+cancel.onclick=()=>picking(false)
+window.addEventListener('scroll',dockPosition,{passive:true})
+window.addEventListener('resize',dockPosition)
+window.addEventListener('pageshow',()=>{if(dock.classList.contains('picking'))picking(false);dockPosition()})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dock.classList.contains('picking'))picking(false)})
+document.addEventListener('click',e=>{
+ if(!dock.classList.contains('picking')||dock.contains(e.target))return
+ e.preventDefault()
+ e.stopImmediatePropagation()
+ const target=e.target.closest('p,li,blockquote,figcaption,td,th,summary,h1,h2,h3,h4,img,button,a,span,time,small,label,input')||e.target
+ const text=target.alt||target.placeholder||target.textContent
+ const [topic,ref]=contextFor(target)
+ const link=correction(topic,ref,text.trim().replace(/\s+/g,' '))
+ picking(false)
+ document.body.append(link)
+ link.click()
+ link.remove()
+},true)
+dockPosition()
+
 window.addEventListener('hashchange',route)
 route()

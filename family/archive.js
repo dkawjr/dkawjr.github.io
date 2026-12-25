@@ -105,6 +105,14 @@ function profile(id){
   lead.onclick=()=>{modal.close();reveal('jenkins')}
   $('#remember').parentElement.prepend(lead)
  }
+ if(id==='mattie'||id==='will'){
+  const other=document.createElement('a')
+  other.href='#montgomery'
+  other.className='pill'
+  other.textContent='Another Willie and Mattie'
+  other.onclick=()=>{modal.close();reveal('montgomery')}
+  $('#remember').parentElement.append(other)
+ }
  if(id==='mattie'||id==='bessie'||id==='will'){
   const wages=document.createElement('a')
   wages.href='#ward-six'

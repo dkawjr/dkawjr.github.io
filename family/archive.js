@@ -11,16 +11,16 @@ deb:['Debbie Thompson','Mom’s sibling','s','One of the siblings Kim’s family
 mit:['Mitchin Simmons','Mom’s sibling','s','One of Kim’s siblings. We’re looking for family memories and the spelling used in school records.','kim deb troy'],
 troy:['Troy Simmons','Mom’s sibling','s','Part of Kim’s large family. A photo with the siblings’ names would help fill in this branch.','kim deb mit'],
 naomi:['Naomi Williams','Great-grandmother','w','Mother of Gwendolyn and Betty. Family members remember her brother as Uncle Bud and her sister as Mattie Francis. A 1978 obituary mentioning a daughter named Betty may be hers.','mattie will gwen betty bud francis'],
-betty:['Betty','Great-aunt','w','Gwen’s sister and one of the family’s storytellers. Betty shared what she knew about Mattie Jenkins’s parents.','naomi gwen'],
+betty:['Betty','Great-aunt','w','Gwen’s sister and one of the family’s storytellers. Betty shared what she knew about Mattie Jenkins’s parents. We’re checking whether she was the Betty Lou named as a granddaughter in the 1950 household.','naomi gwen'],
 mattie:['Mattie Jenkins Williams','2nd great-grandmother','w','Family members remember her birth name as Jenkins. Two Cleveland notices appear to describe her January 1972 funeral. Her great-grandson Darnell remembers a childhood photograph with her.','will naomi bud francis'],
-will:['William Williams','2nd great-grandfather','w','Known as Willie. The family remembers him as Mattie’s husband and the father of Naomi, Willie Jr. and Mattie Francis. The older generations suggested by online trees are still under review.','mattie naomi bud francis'],
+will:['William Williams','2nd great-grandfather','w','Known as Willie. The family remembers him as Mattie’s husband and the father of Naomi, Willie Jr. and Mattie Francis. A strong 1950 Cleveland lead names Willie L. Williams, 70, with Mattie, Naomi, a younger Mattie and Betty Lou. That would rule out the earlier 1932 death lead.','mattie naomi bud francis'],
 bud:['Willie Williams Jr.','Great-granduncle','w','Everyone called him Uncle Bud. His wife was Evelyn. The family remembers their children William Harvey, Ella, Brenda and a cousin known as Puttin’. Family testimony places Bud’s death in 1992.','eve harvey ella brenda puttin naomi francis mattie will'],
 eve:['Evelyn','Great-grandaunt by marriage','w','Known as Aunt Evelyn. The family remembers her and Uncle Bud as the parents of William Harvey, Ella, Brenda and a fourth child remembered by a nickname. We don’t yet know her birth surname.','bud harvey ella brenda puttin'],
 harvey:['William Harvey Williams','First cousin twice removed','w','The family called him Harvey, his middle name. The messages use both William and Willie. An inscription or a family program might settle how he wrote his name.','bud eve ella brenda puttin'],
 ella:['Ella','First cousin twice removed','w','One of Uncle Bud and Evelyn’s children. Darnell Keith remembers how close he was to Ella’s and Brenda’s children growing up.','bud eve harvey brenda puttin'],
 brenda:['Brenda','First cousin twice removed','w','Brenda is a cousin of Gwen and Betty. The family associates her branch with Cleveland. A family gathering photo might help name the next generation.','bud eve harvey ella puttin'],
 puttin:['Cousin Puttin’','First cousin twice removed','w','The nickname survived in the family story. We’re looking for the name this cousin used outside the family.','bud eve harvey ella brenda'],
-francis:['Mattie Francis Williams','Great-grandaunt','w','Naomi’s sister died young, according to family recollections. Her name may also have been written Frances.','naomi bud mattie will']
+francis:['Mattie Francis Williams','Great-grandaunt','w','Naomi’s sister died young, according to family recollections. A daughter named Mattie, age 22, appears with Naomi in a likely 1950 census match. The census gives no middle name.','naomi bud mattie will']
 }
 const $=s=>document.querySelector(s),diagram=$('#diagram'),modal=$('#modal'),content=$('#content')
 function card(id,extra=''){
@@ -62,7 +62,7 @@ function show(html){
  modal.scrollTop=0
  $('#close').focus()
 }
-const sources={larry:'service',unknown:'gdf',ear:'guiana',kim:'school',dad:'school',gwen:'naomi',naomi:'naomi',betty:'naomi',bud:'bud',eve:'bud',harvey:'bud',ella:'bud',brenda:'bud',puttin:'bud',mattie:'mattie',francis:'francis',will:'willie',mit:'guiana',deb:'guiana',troy:'guiana'}
+const sources={larry:'service',unknown:'gdf',ear:'guiana',kim:'school',dad:'school',gwen:'naomi',naomi:'naomi',betty:'naomi',bud:'bud',eve:'bud',harvey:'bud',ella:'bud',brenda:'bud',puttin:'bud',mattie:'mattie',francis:'francis',will:'check1950',mit:'guiana',deb:'guiana',troy:'guiana'}
 function reveal(key){
  const el=document.getElementById(key)
  if(!el)return
@@ -73,6 +73,14 @@ function reveal(key){
 function profile(id){
  const [n,r,c,story,ids]=people[id]
  show('<div class="kicker">'+r+'</div><h2 id="title">'+n+'</h2><p>'+story+'</p><p class="kicker">Family connections</p><div class="actions">'+ids.split(' ').map(k=>'<button class="pill" data-id="'+k+'">'+people[k][0]+'</button>').join('')+'</div><div class="actions"><button class="pill solid" id="remember">Share a memory →</button></div>')
+ if(['naomi','mattie','francis','betty','will'].includes(id)){
+ const read=document.createElement('a')
+ read.className='pill'
+ read.href='#census'
+ read.textContent='View the 1950 census'
+ read.onclick=()=>modal.close()
+ $('#remember').parentElement.prepend(read)
+ }
  $('#remember').onclick=()=>memory(n)
  if(sources[id]){
  const button=document.createElement('button')

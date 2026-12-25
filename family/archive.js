@@ -173,6 +173,13 @@ function profile(id){
   earlier.textContent='Compare the 1920 household'
   earlier.onclick=()=>modal.close()
   cardLink.before(earlier)
+  if(id==='will'||id==='mattie'){
+   const neighbors=cardLink.cloneNode()
+   neighbors.href='#neighbors'
+   neighbors.textContent='Compare the Anniston neighbors'
+   neighbors.onclick=()=>modal.close()
+   cardLink.after(neighbors)
+  }
  }
  }
  if(['kim','dad','me'].includes(id)){

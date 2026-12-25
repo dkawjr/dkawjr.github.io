@@ -78,6 +78,37 @@ function reveal(key){
  el.scrollIntoView({block:'start'})
  el.querySelector('summary').focus({preventScroll:true})
 }
+const questions={
+ will:'What did the L in Will’s name stand for? Do you remember the name of a brother or sister?',
+ mattie:'What did Aunt Betty say about Mattie’s parents? Even a first name or the town they lived in would help.',
+ bessie:'How were Bessie and Will cousins? Which relatives did they visit in Georgia?',
+ naomi:'Who went to Cleveland first, and who was there to meet them?',
+ francis:'How did Mattie Francis sign her name? Does anyone remember where she was buried?',
+ gwen:'Which school did Gwen attend, and what name would we find under her yearbook photo?',
+ betty:'What name did Betty use as an adult? Do you remember a program or family notice that names both sisters?',
+ bud:'Where was Uncle Bud born, and what name did he use at work?',
+ eve:'What surname did Aunt Evelyn use before she married? Where did she and Bud meet?',
+ harvey:'What do you remember about Harvey’s first job or the people he worked with?',
+ ella:'What name would we find on Ella’s memorial program, and which relatives did it mention?',
+ brenda:'What did the cousins do together in Cleveland? Who else was there?',
+ puttin:'What was Puttin’s full name, and who gave him that nickname?',
+ larry:'Does anyone remember Larry’s hometown or branch of service? Please leave out service numbers.',
+ ear:'What surname did Earleen grow up with? Who were her parents or siblings?',
+ unknown:'How did Kim’s father sign his name? What did his family call him?',
+ kim:'Who studied with Charlene in the Caribbean, and which year did they finish?',
+ mit:'What do you remember about Mitchin’s work or church community and where it took him?',
+ deb:'Which brothers and sisters grew up together with Debbie in Georgetown?',
+ troy:'Who can you name in an old photo of Troy and his siblings? Where was it taken?',
+ ross:'Through which relative did Charlene know Burton as her uncle?',
+ bernice:'What do you remember about Bernice and Burton’s first congregation together?',
+ andrew:'What story did Andrew tell about his parents’ early years in Guyana?',
+ paul:'Does anyone have the January 1988 newspaper clipping with Paul, his brothers and their father?',
+ mark:'What do you remember about Mark and his brothers in Florence?',
+ dexter:'Who remembers the day Dexter and his brothers were photographed for the newspaper?',
+ dad:'Who remembers Darnell and Charlene at Holmes? Which classmates or teachers were there?',
+ jason:'Who did the family call Uncle Jay? What do you remember about him and Darnell growing up?',
+ me:'Which family story should Adrian hear next, and who first told it to you?'
+}
 function profile(id){
  const [n,r,c,story,ids]=people[id]
  show('<div class="kicker">'+r+'</div><h2 id="title">'+n+'</h2><p>'+story+'</p><p class="kicker">Family connections</p><div class="actions">'+ids.split(' ').map(k=>'<button class="pill" data-id="'+k+'">'+people[k][0]+'</button>').join('')+'</div><div class="actions"><a class="pill solid" id="remember" href="https://family-archive-notes.dkawjr.chatgpt.site/" rel="noreferrer">Share a memory</a></div>')
@@ -221,7 +252,7 @@ function profile(id){
  sheet.onclick=()=>modal.close()
  $('#remember').parentElement.prepend(sheet)
  }
- $('#remember').hash='about='+encodeURIComponent(n)
+ $('#remember').hash='about='+encodeURIComponent(id==='unknown'?'Kim’s father':n)
  if(sources[id]){
  const button=document.createElement('button')
  button.className='pill'
@@ -272,7 +303,18 @@ function profile(id){
  const url=location.href.split('#')[0]+'#person-'+id
  try{await navigator.clipboard.writeText(url);link.textContent='Link copied'}catch{window.prompt('Copy this profile link',url)}
  }
- $('#remember').parentElement.append(link)
+ const box=document.createElement('section')
+ box.className='clue'
+ const label=document.createElement('div')
+ label.className='kicker'
+ label.textContent='Do you remember?'
+ const question=document.createElement('p')
+ question.textContent=questions[id]
+ const actions=document.createElement('div')
+ actions.className='actions'
+ actions.append($('#remember'),link)
+ box.append(label,question,actions)
+ content.querySelector('p').after(box)
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)profile(b.dataset.id)})
 $('#close').onclick=()=>modal.close()

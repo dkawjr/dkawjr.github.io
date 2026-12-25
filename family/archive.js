@@ -330,6 +330,12 @@ function profile(id){
  origins.textContent='Where was his father born?'
  origins.onclick=()=>{modal.close();reveal('will-origins')}
  $('#remember').parentElement.prepend(origins)
+ const doyle=document.createElement('a')
+ doyle.className='pill'
+ doyle.href='#doyle'
+ doyle.textContent='Check the Georgia postmaster story'
+ doyle.onclick=()=>{modal.close();showAges('doyle')}
+ $('#remember').parentElement.append(doyle)
  const records=document.createElement('a')
  records.className='pill'
  records.href='#war1812'
@@ -362,11 +368,11 @@ $('#close').onclick=()=>modal.close()
 modal.onclick=e=>{if(e.target===modal&&e.clientX<modal.getBoundingClientRect().left)modal.close()}
 function showAges(key='will-ages'){
  $('#generations').open=true
- document.getElementById(key).scrollIntoView({block:key==='davisville'?'start':'center'})
+ document.getElementById(key).scrollIntoView({block:key==='davisville'||key==='doyle'?'start':'center'})
 }
 function route(){
  const key=location.hash.slice(1)
- if(key==='will-ages'||key==='davisville')showAges(key)
+ if(key==='will-ages'||key==='davisville'||key==='doyle')showAges(key)
  else if(key.startsWith('person-')&&Object.hasOwn(people,key.slice(7)))profile(key.slice(7))
  else if(document.getElementById(key)?.tagName==='DETAILS')reveal(key)
 }

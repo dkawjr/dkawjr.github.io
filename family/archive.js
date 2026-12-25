@@ -189,6 +189,12 @@ function profile(id){
  $('#remember').parentElement.append(institute)
  }
  if(['dad','kim','me'].includes(id)){
+ const welcome=document.createElement('a')
+ welcome.className='pill'
+ welcome.href='#welcome'
+ welcome.textContent='Hear Charlene’s welcome'
+ welcome.onclick=()=>modal.close()
+ $('#remember').parentElement.prepend(welcome)
  const graduation=document.createElement('a')
  graduation.className='pill'
  graduation.href='#graduation'

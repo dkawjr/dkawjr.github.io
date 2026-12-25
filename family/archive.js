@@ -8,7 +8,7 @@ dexter:['Dexter','Son in the Ross photograph','s','The Florence Morning News ind
 ross:['Burton Ross','Mom’s uncle and mentor','s','Charlene’s profile names her uncle Burton Ross, an Assemblies of God leader in Guyana. Darnell remembers his wife’s uncle as a pastor in Florence, South Carolina. Both details point to Bishop Burton Alphonso Ross Sr. of Mahaicony. We’re still tracing how he was related to Charlene’s parents.','kim bernice andrew paul mark dexter'],
 ear:['Earleen Simmons','Maternal grandmother','s','Kim’s mother in the Georgetown branch. We’re looking for how Earleen spelled her name and whether Simmons was her surname at birth.','kim'],
 unknown:['Name unknown','Maternal grandfather','s','A relative recalls the name Joseph, which could be a first name or surname. The family remembers a possible connection to the Guyana Defence Force. His identity and service remain open questions. A letter giving his rank, posting and dates could help us check the story.','kim'],
-gwen:['Gwendolyn Williams','Paternal grandmother','w','Known as Gwen. Naomi’s daughter and Betty’s sister, she passed the Williams name to her son Darnell Keith.','naomi betty dad'],
+gwen:['Gwendolyn Williams','Paternal grandmother','w','Naomi’s daughter and Betty’s sister, Gwen passed the Williams name to her son Darnell Keith. He remembers how much she valued education and how she taught him to be ready for an opportunity.','naomi betty dad'],
 larry:['Larry Davis','Paternal grandfather','d','Darnell Keith says he inherited his father’s middle name, Darnell. He names his father as Larry. Adrian supplied the surname Davis. Darnell also described his father’s Vietnam service. We haven’t verified the combined name against a military record.','dad'],
 kim:['Kim Charlene Williams','Mother','s','Born Kim Charlene Simmons in Georgetown, British Guiana. Charlene earned a theology diploma in Trinidad, a bachelor’s degree at Holmes in Greenville and a master’s at Indiana Wesleyan. Darnell recalls that their New Testament professor, Dr. Richard Waters, officiated their wedding. She wrote Soul Quest and spoke in Barbados in 2019. Her uncle Burton Ross mentored her early in ministry and later influenced Darnell’s path into the Assemblies of God. Known as Pastor Charlene, she married Darnell in 1993 and pastored with him in Columbus and Lima. In 2025 North Central reported that she was teaching, working at its preaching institute and pursuing a doctorate.','ear unknown ross deb mit troy dad me'],
 dad:['Darnell Keith Williams','Father','w','Gwen’s son remembers his great-grandmother Mattie and growing up close to his cousins. His recollections helped us trace the Williams surname through Gwen and Naomi. He remembers Dr. Richard Waters as both their professor and the minister who married them. Born in Cleveland, he earned a pastoral ministry degree at Holmes, served with Charlene in Ohio, wrote Wings to Rise and became North Central University’s president in 2025. A week after his September 26 inauguration, he thanked the university community on behalf of Charlene and himself.','gwen larry jason kim me'],
@@ -70,7 +70,7 @@ function show(html){
  modal.scrollTop=0
  $('#close').focus()
 }
-const sources={bessie:'will-index',bernice:'ross-records',andrew:'ross-records',paul:'ross-records',mark:'ross-records',dexter:'ross-records',ross:'ross-records',larry:'service',unknown:'gdf',ear:'guiana',kim:'school',dad:'ministry-records',me:'ministry-records',gwen:'naomi',naomi:'naomi',betty:'naomi',bud:'bud',eve:'bud',harvey:'bud',ella:'bud',brenda:'bud',puttin:'bud',mattie:'mattie',francis:'francis',will:'check1950',mit:'mitchin',deb:'guiana',troy:'guiana'}
+const sources={bessie:'will-index',bernice:'ross-records',andrew:'ross-records',paul:'ross-records',mark:'ross-records',dexter:'ross-records',ross:'ross-records',larry:'service',unknown:'gdf',ear:'guiana',kim:'school',dad:'ministry-records',me:'ministry-records',gwen:'remembering-gwen',naomi:'naomi',betty:'naomi',bud:'bud',eve:'bud',harvey:'bud',ella:'bud',brenda:'bud',puttin:'bud',mattie:'mattie',francis:'francis',will:'check1950',mit:'mitchin',deb:'guiana',troy:'guiana'}
 function reveal(key){
  const el=document.getElementById(key)
  if(!el)return
@@ -84,7 +84,7 @@ const questions={
  bessie:'How were Bessie and Will cousins? Which relatives did they visit in Georgia?',
  naomi:'Who went to Cleveland first, and who was there to meet them?',
  francis:'How did Mattie Francis sign her name? Does anyone remember where she was buried?',
- gwen:'Which school did Gwen attend, and what name would we find under her yearbook photo?',
+ gwen:'What’s something Gwen used to say? Do you remember a lesson she taught you?',
  betty:'What name did Betty use as an adult? Do you remember a program or family notice that names both sisters?',
  bud:'Do you remember Uncle Bud’s full name, where he was born or which mill he worked at?',
  eve:'What surname did Aunt Evelyn use before she married? Where did she and Bud meet?',

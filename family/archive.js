@@ -113,3 +113,5 @@ function route(){
 }
 window.addEventListener('hashchange',route)
 route()
+
+$('#placeMemory').onclick=()=>memory('a place in our family story')

@@ -26,7 +26,7 @@ harvey:['William Harvey Williams','First cousin twice removed','w','The family c
 ella:['Ella','First cousin twice removed','w','One of Uncle Bud and Evelyn’s children. Darnell Keith remembers how close he was to Ella’s and Brenda’s children growing up.','bud eve harvey brenda puttin'],
 brenda:['Brenda','First cousin twice removed','w','Brenda is a cousin of Gwen and Betty. The family associates her branch with Cleveland. The 1974 directory lists a Brenda Williams, a typist for Urban Renewal, at the same home as Willie H., Evelyn and W. Harvey.','bud eve harvey ella puttin'],
 puttin:['Cousin Puttin’','First cousin twice removed','w','The nickname survived in the family story. We’re looking for the name this cousin used outside the family.','bud eve harvey ella brenda'],
-francis:['Mattie Francis Williams','Great-grandaunt','w','Naomi’s sister died young, according to family recollections. A daughter named Mattie, age 22, appears with Naomi in a likely 1950 census match. The 1950 census gives no middle name. The 1930 Anniston card lists Mattie F.','naomi bud mattie will']
+francis:['Mattie Francis Williams','Great-grandaunt','w','Naomi’s sister died young, according to family recollections. A daughter named Mattie, age 22, appears with Naomi in a likely 1950 census match. The 1950 census gives no middle name. The 1930 Anniston card lists Mattie F. Highland Park entry 54287 names a Mattie Williams buried in 1962. It gives no age or relatives to confirm a match.','naomi bud mattie will']
 }
 const $=s=>document.querySelector(s),diagram=$('#diagram'),modal=$('#modal'),content=$('#content')
 function card(id,extra=''){

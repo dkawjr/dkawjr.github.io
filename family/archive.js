@@ -9,7 +9,7 @@ dad:['Darnell Keith Williams','Father','w','Gwen’s son remembers his great-gra
 me:['Darnell Keith Adrian Williams','Family storyteller','s','Also known as Adrian or Darnell Jr. Born in Columbus, Ohio. This archive began with questions about the people behind the family names, a few Ancestry screenshots and messages from Dad.','kim dad'],
 jason:['Jason Williams','Uncle · Dad’s brother','w','About five years younger than Darnell Keith. A message mentions an Uncle Jay. We’re checking whether that was Jason.','dad'],
 deb:['Debbie Thompson','Mom’s sibling','s','One of the siblings Kim’s family remembers. We would love to add a story about their childhood.','kim mit troy'],
-mit:['Mitchin Simmons','Mom’s sibling','s','One of Kim’s siblings. We’re looking for family memories and the spelling used in school records.','kim deb troy'],
+mit:['Mitchin Simmons','Mom’s sibling','s','Kim’s sibling. Two church publications list a Mitchin Simmons in Barbados. One gives the middle initial O. We’re checking whether the entries refer to the person our family remembers.','kim deb troy'],
 troy:['Troy Simmons','Mom’s sibling','s','Part of Kim’s large family. A photo with the siblings’ names would help fill in this branch.','kim deb mit'],
 naomi:['Naomi Williams','Great-grandmother','w','Mother of Gwendolyn and Betty. Family members remember her brother as Uncle Bud and her sister as Mattie Francis. The 1954 and 1955 Cleveland directories put a Naomi at the family’s 1950 address and list her work for the County Welfare Department. A 1974 listing for an office worker with the same employer may also be hers. A possible December 29, 1911 birthday fits her census age. A February 1978 notice mentions Betty. We’re checking whether both records belong to her.','mattie will gwen betty bud francis'],
 betty:['Betty','Great-aunt','w','Gwen’s sister and one of the family’s storytellers. Betty shared what she knew about Mattie Jenkins’s parents. We’re checking whether she was the Betty Lou named as a granddaughter in the 1950 household.','naomi gwen'],
@@ -40,7 +40,7 @@ function cards(ids){return '<div class="leaf">'+ids.map(id=>card(id)).join('')+'
 function branch(i){return branches[i].map(([title,ids])=>'<div class="generation"><h3>'+title+'</h3>'+cards(ids.split(' '))+'</div>').join('')}
 const find=$('#find')
 function normalize(s){return s.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g,'')}
-const aliases={naomi:'Neomi Williams Anniston',ross:'Bishop Burton Alphonso Ross Sr. Guyana Florence',bud:'Uncle Bud William Williams Jr',gwen:'Gwen',kim:'Kim Charlene Simmons Kim Simmons Charlene Simmons Charlene Williams',dad:'Bishop Williams Dr Darnell K Williams Sr',me:'Darnell Jr Adrian Williams',mattie:'Mattie Williams',francis:'Mattie Frances',harvey:'Willie Harvey Williams',eve:'Aunt Evelyn',betty:'Aunt Betty',will:'Willie Williams Anniston Will Williams',puttin:'Puttin',larry:'veteran Vietnam'}
+const aliases={mit:"Mitchin O. Simmons Barbados",naomi:'Neomi Williams Anniston',ross:'Bishop Burton Alphonso Ross Sr. Guyana Florence',bud:'Uncle Bud William Williams Jr',gwen:'Gwen',kim:'Kim Charlene Simmons Kim Simmons Charlene Simmons Charlene Williams',dad:'Bishop Williams Dr Darnell K Williams Sr',me:'Darnell Jr Adrian Williams',mattie:'Mattie Williams',francis:'Mattie Frances',harvey:'Willie Harvey Williams',eve:'Aunt Evelyn',betty:'Aunt Betty',will:'Willie Williams Anniston Will Williams',puttin:'Puttin',larry:'veteran Vietnam'}
 find.oninput=()=>{
  const q=normalize(find.value)
  if(!q){draw(0);return}
@@ -63,7 +63,7 @@ function show(html){
  modal.scrollTop=0
  $('#close').focus()
 }
-const sources={ross:'ross-records',larry:'service',unknown:'gdf',ear:'guiana',kim:'school',dad:'ministry-records',me:'ministry-records',gwen:'naomi',naomi:'naomi',betty:'naomi',bud:'bud',eve:'bud',harvey:'bud',ella:'bud',brenda:'bud',puttin:'bud',mattie:'mattie',francis:'francis',will:'check1950',mit:'guiana',deb:'guiana',troy:'guiana'}
+const sources={ross:'ross-records',larry:'service',unknown:'gdf',ear:'guiana',kim:'school',dad:'ministry-records',me:'ministry-records',gwen:'naomi',naomi:'naomi',betty:'naomi',bud:'bud',eve:'bud',harvey:'bud',ella:'bud',brenda:'bud',puttin:'bud',mattie:'mattie',francis:'francis',will:'check1950',mit:'mitchin',deb:'guiana',troy:'guiana'}
 function reveal(key){
  const el=document.getElementById(key)
  if(!el)return

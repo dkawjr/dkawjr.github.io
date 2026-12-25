@@ -222,6 +222,12 @@ function profile(id){
  }
  if(['kim','dad'].includes(id)){
  const shelf=document.createElement('a')
+ const meal=document.createElement('a')
+ meal.href='#family-table'
+ meal.className='pill'
+ meal.textContent='At the family table'
+ meal.onclick=()=>modal.close()
+ $('#remember').parentElement.prepend(meal)
  shelf.href='#books'
  shelf.className='pill'
  shelf.textContent='Explore both books'

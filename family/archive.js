@@ -86,7 +86,7 @@ const questions={
  francis:'How did Mattie Francis sign her name? Does anyone remember where she was buried?',
  gwen:'What’s something Gwen used to say? Do you remember a lesson she taught you?',
  betty:'What name did Betty use as an adult? Do you remember a program or family notice that names both sisters?',
- bud:'Do you remember Uncle Bud’s full name, where he was born or which mill he worked at?',
+ bud:'Do you remember Uncle Bud’s full name, his birthday or the school he attended? Where did you learn that detail?',
  eve:'What surname did Aunt Evelyn use before she married? Where did she and Bud meet?',
  harvey:'What do you remember about Harvey’s first job or the people he worked with?',
  ella:'What name would we find on Ella’s memorial program, and which relatives did it mention?',

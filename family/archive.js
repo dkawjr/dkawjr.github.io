@@ -331,13 +331,13 @@ function profile(id){
 document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)profile(b.dataset.id)})
 $('#close').onclick=()=>modal.close()
 modal.onclick=e=>{if(e.target===modal&&e.clientX<modal.getBoundingClientRect().left)modal.close()}
-function showAges(){
+function showAges(key='will-ages'){
  $('#generations').open=true
- $('#will-ages').scrollIntoView({block:'center'})
+ document.getElementById(key).scrollIntoView({block:key==='davisville'?'start':'center'})
 }
 function route(){
  const key=location.hash.slice(1)
- if(key==='will-ages')showAges()
+ if(key==='will-ages'||key==='davisville')showAges(key)
  else if(key.startsWith('person-')&&Object.hasOwn(people,key.slice(7)))profile(key.slice(7))
  else if(document.getElementById(key)?.tagName==='DETAILS')reveal(key)
 }

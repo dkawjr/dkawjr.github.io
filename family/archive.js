@@ -1,7 +1,8 @@
 const people={
 bessie:['Bessie M. Hendrix','Will’s cousin in the 1920 census','w','Born in Georgia, Bessie lived with Will L. and Mattie Williams in Anniston. The census lists Alabama as the birthplace of both her parents. She and Mattie both earned wages as laundresses. Her index card calls her Will’s cousin. The cards give her age as 18 and the National Archives transcription gives 16. We’re still looking for their shared ancestors.','will'],
-bernice:['Bernice Camille Babbs','Bishop Ross’s wife','s','Bernice married Burton Alphonso Ross in 1962. His obituary calls her his “precious find.” Together they helped start and pastor about eight churches over more than fifty years, including New Life Assembly of God in Florence, South Carolina. We’re still tracing how this couple connects to Charlene’s parents.','ross'],
-andrew:['Burton Andrew Ross Jr.','Bishop Ross’s son','s','Andrew was the pastor at New Life in Florence when a fire destroyed the building in 2016. He remembered the seven people baptized there the day before. His father, Bishop Ross, had died three years earlier. Andrew’s account describes how much the congregation still missed him.','ross paul mark dexter'],
+bernice:['Bernice Camille Babbs','Bishop Ross’s wife','s','Bernice married Burton Alphonso Ross in 1962. His obituary calls her his “precious find.” Together they helped start and pastor about eight churches over more than fifty years, including New Life Assembly of God in Florence, South Carolina. We’re still tracing how this couple connects to Charlene’s parents. Their son Andrew learned to teach Sunday school under his father’s guidance.','ross andrew'],
+andrew:['Burton Andrew Ross Jr.','Bishop Ross’s son','s','Born in Guyana to Bishop Burton and Bernice Ross, Andrew taught Sunday school before becoming a youth pastor. He and his wife, Dr. Chakeva Ross, have four children. Andrew was the pastor at New Life in Florence when a fire destroyed the building in 2016. He remembered the seven people baptized there the day before. His father, Bishop Ross, had died three years earlier. Andrew’s account describes how much the congregation still missed him.','ross bernice chakeva paul mark dexter'],
+chakeva:['Dr. Chakeva Ross','Andrew’s wife','s','Dr. C serves as executive pastor at The Assembly in Florence. Her Bless-A-Buddy program provides school supplies, winter coats and haircuts for children. She and Andrew have four children.','andrew'],
 paul:['Paul','Son in the Ross photograph','s','The Florence newspaper index names Paul with his father, the Rev. Burton Ross, and two brothers, Mark and Dexter. Their photograph appeared with a January 1988 story about a pastor from Guyana starting a local church. We have the caption description and are looking for the original page.','ross mark dexter andrew'],
 mark:['Mark','Son in the Ross photograph','s','Mark was one of three sons named in the Florence library’s description of a 1988 photograph with Burton Ross. The index gives first names but does not tell us where each son stood.','ross paul dexter andrew'],
 dexter:['Dexter','Son in the Ross photograph','s','The Florence Morning News index names Dexter with his father and brothers Paul and Mark. The photograph is listed on page 6A of the January 16, 1988 issue. The three sons in the caption represent just part of a family of eleven children.','ross paul mark andrew'],
@@ -68,7 +69,7 @@ const branches=[[],[
 ['Will’s cousin in Anniston · 1920','bessie'],['Dad','dad'],['Storyteller','me']],
 [['Mom’s parents','ear unknown'],['Mom’s uncle · Family connection under study','ross'],['Mom','kim'],['Storyteller','me']],
 [['Grandfather','larry'],['His son','dad'],['Storyteller','me']],
-[['Charlene’s uncle · Bishop Ross of Florence and his wife','ross bernice'],['His five sisters and brother · Named in his obituary','ruby yvonne valerie monica felicia rudolph'],['Four of his eleven children named in local and church records','paul mark dexter andrew'],['His niece and mentee · Which parent connects them is still unknown','kim']]]
+[['Charlene’s uncle · Bishop Ross of Florence and his wife','ross bernice'],['His five sisters and brother · Named in his obituary','ruby yvonne valerie monica felicia rudolph'],['Three sons in the 1988 photograph','paul mark dexter'],['Burton and Bernice’s son Andrew and his wife · Parents of four','andrew chakeva'],['His niece and mentee · Which parent connects them is still unknown','kim']]]
 function cards(ids){return '<div class="leaf">'+ids.map(id=>card(id)).join('')+'</div>'}
 function branch(i){return branches[i].map(([title,ids])=>'<div class="generation"><h3>'+title+'</h3>'+cards(ids.split(' '))+'</div>').join('')}
 const find=$('#find')
@@ -96,7 +97,7 @@ function show(html){
  modal.scrollTop=0
  $('#close').focus()
 }
-const sources={bessie:'will-index',bernice:'ross-records',andrew:'ross-records',paul:'ross-records',mark:'ross-records',dexter:'ross-records',ross:'ross-records',larry:'service',unknown:'gdf',ear:'guiana',kim:'school',dad:'ministry-records',me:'ministry-records',gwen:'remembering-gwen',naomi:'naomi',betty:'naomi',bud:'bud',eve:'bud',harvey:'bud',ella:'bud',brenda:'bud',puttin:'bud',mattie:'mattie',francis:'francis',will:'check1950',mit:'mitchin',deb:'guiana',troy:'guiana'}
+const sources={bessie:'will-index',bernice:'ross-records',andrew:'ross-records',chakeva:'ross-records',paul:'ross-records',mark:'ross-records',dexter:'ross-records',ross:'ross-records',larry:'service',unknown:'gdf',ear:'guiana',kim:'school',dad:'ministry-records',me:'ministry-records',gwen:'remembering-gwen',naomi:'naomi',betty:'naomi',bud:'bud',eve:'bud',harvey:'bud',ella:'bud',brenda:'bud',puttin:'bud',mattie:'mattie',francis:'francis',will:'check1950',mit:'mitchin',deb:'guiana',troy:'guiana'}
 function reveal(key){
  const el=document.getElementById(key)
  if(!el)return
@@ -127,6 +128,7 @@ const questions={
  troy:'Who can you name in an old photo of Troy and his siblings? Where was it taken?',
  ross:'Through which relative did Charlene know Burton as her uncle?',
  bernice:'What do you remember about Bernice and Burton’s first congregation together?',
+ chakeva:'What do you remember about Andrew and Chakeva’s work together in Florence?',
  andrew:'What story did Andrew tell about his parents’ early years in Guyana?',
  paul:'Does anyone have the January 1988 newspaper clipping with Paul, his brothers and their father?',
  mark:'What do you remember about Mark and his brothers in Florence?',

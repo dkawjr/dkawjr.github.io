@@ -63,6 +63,34 @@ body .fixLink{border:0;background:transparent;padding:0;cursor:pointer;font:650 
 footer{padding-bottom:calc(98px + env(safe-area-inset-bottom))}
 @media(max-width:900px){#contribute{display:block;padding:22px 6%}.joinActions{margin-top:16px;justify-content:flex-start}}
 @media(max-width:490px){.joinActions .pill{width:100%;justify-content:center}#helpDock:not([hidden]){left:3%;justify-content:space-around}#helpDock :is(button,a,span){padding-inline:9px;flex:1}#helpDock.picking span{flex:2}}
+
+.kin{margin:36px auto 8px;text-align:left;border-top:1px solid var(--rule);padding-top:26px}
+.kin h3{font:normal clamp(28px,4vw,42px) var(--serif);margin:6px 0 12px}
+.kin p{line-height:1.6;max-width:680px;margin:8px 0 20px}
+.kinGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.kinSide{--accent:#23594b;background:#e6eee4;border-radius:18px;padding:22px;min-width:0}
+.kinSide.dads{--accent:#804425;background:#f3e7d7}
+.kinRoot,.kinRoot button{color:var(--accent);font-weight:700;font-size:17px}
+.kinRoot button{border-bottom:1px dotted;padding:0}
+.kinRow{position:relative;display:grid;gap:10px;margin-left:7px;padding:18px 0 0 21px;border-left:1px solid var(--accent)}
+.kinRow:before{content:"";position:absolute;left:0;top:52px;width:21px;border-top:1px solid var(--accent)}
+.kinRow:last-child{border-color:transparent}
+.kinRow:last-child:before{top:0;height:52px;border:solid var(--accent);border-width:0 0 1px 1px;left:-1px;border-radius:0 0 0 10px}
+.kinRow .person{width:100%;display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;text-align:left;padding:12px 24px 12px 12px;gap:2px 10px;min-height:70px;overflow-wrap:anywhere}
+.kinRow .mark{grid-row:1/3;height:42px;width:42px;font-size:17px}
+.kinRow .name,.kinRow .rel{grid-column:2;margin:0}
+.kinRow .name{font-size:19px}
+.kinRow .rel{font-size:13px}
+.kinTools{display:flex;gap:8px;flex-wrap:wrap}
+.kinTools a,.kinMore{display:inline-flex;align-items:center;justify-content:center;min-height:44px;font-size:15px;font-weight:650;color:var(--accent,#174a40);text-decoration:none;padding:7px 13px;border:1px dashed;border-radius:12px}
+.kinTools a:hover,.kinMore:hover{background:#fffaf0}
+.kinRow .kinTools{padding-left:12px;border-left:1px dotted var(--accent);margin-left:16px}
+.kinSide>.kinMore{margin-top:20px}
+.kinSide p{margin:20px 0 8px}
+.kinSide .kinMore{width:100%}
+.kin .kicker{color:#8b4427}
+.kinChild{margin:8px 0 10px 20px;border-left:1px solid var(--accent);padding-left:13px}
+@media(max-width:740px){.kinGrid{grid-template-columns:1fr;gap:16px}.kinSide{padding:15px}.kinRow{padding-left:14px}.kinRow:before,.kinRow:last-child:before{width:14px}.kinRow .name{font-size:17px}.kinRow .person{padding-left:8px;gap:2px 6px}.group{display:grid;grid-template-columns:repeat(3,1fr);border-radius:20px}.group button{font-size:14px;min-height:40px}}
 </style></head>
 <body id="top"><header><a class="brand" href="#top"><svg viewBox="0 0 42 44" fill="currentColor" aria-hidden="true"><path d="M20 38V19h2v19l11 4H9zM21 31 5 20l16 8 15-11-14 15z"/><ellipse cx="21" cy="10" rx="4" ry="9"/><ellipse cx="11" cy="15" rx="4" ry="9" transform="rotate(-40 11 15)"/><ellipse cx="31" cy="13" rx="4" ry="9" transform="rotate(40 31 13)"/><ellipse cx="8" cy="28" rx="7" ry="3" transform="rotate(25 8 28)"/><ellipse cx="34" cy="27" rx="8" ry="3" transform="rotate(-25 34 27)"/></svg>The Family Archive</a>
 <nav><a href="#tree">Family tree</a><a href="#stories">Our stories</a><a href="#places">Places</a><a href="#records">Records</a></nav><a class="pill" id="share" href="https://family-archive-notes.dkawjr.chatgpt.site/" rel="noreferrer">Share a memory</a></header>
@@ -70,8 +98,8 @@ footer{padding-bottom:calc(98px + env(safe-area-inset-bottom))}
 <aside id="contribute" aria-label="Help tell our story"><div><h2>What do you remember?</h2><p>Tell us in your own words. Talk or type about everyone you remember, in any order. We’ll organize your story and check the details.</p></div>
 <div class="joinActions"><a class="pill solid" id="tellStory" rel="noreferrer" href="https://family-archive-notes.dkawjr.chatgpt.site/#action=story">Tell your story →</a><button class="pill" id="pickHere">Suggest a correction</button></div></aside>
 <div id="helpDock" hidden><a href="https://family-archive-notes.dkawjr.chatgpt.site/#action=story" rel="noreferrer">Tell your story</a><button id="pickFix">Suggest a fix</button><span role="status">Tap the text or picture to correct</span><button id="cancelFix">Cancel</button></div>
-<main><section id="tree"><div class="kicker">01 &nbsp; / &nbsp; Generations</div><div class="heading"><h2>The family tree</h2><div class="group" role="group" aria-label="Family branch"><button aria-pressed="true">Overview</button><button aria-pressed="false">Williams</button><button aria-pressed="false">Simmons</button><button aria-pressed="false">Davis</button><button aria-pressed="false">Ross</button></div></div>
-<p class="hint">Choose a person to read their story. Relationships are shown from Darnell Keith Adrian’s perspective. The Ross tab follows Charlene’s uncle Burton from Guyana to Florence, South Carolina.</p><div class="lookup"><input id="find" type="search" aria-label="Find someone" placeholder="Search names or nicknames" autocomplete="off"><span role="status" id="count"></span></div><div id="diagram"></div><p class="aside">Family accounts are the starting point. Records help us check the details.</p></section>
+<main><section id="tree"><div class="kicker">01 &nbsp; / &nbsp; Generations</div><div class="heading"><h2>The family tree</h2><div class="group" role="group" aria-label="Family branch"><button aria-pressed="true">Overview</button><button aria-pressed="false">Williams</button><button aria-pressed="false">Simmons</button><button aria-pressed="false">Davis</button><button aria-pressed="false">Ross</button><button aria-pressed="false">Cousins</button></div></div>
+<p class="hint">Choose a person to read their story. Relationships are shown from Darnell Keith Adrian’s perspective. Choose Cousins to add relatives on either side. The Ross tab follows Charlene’s uncle Burton from Guyana to Florence, South Carolina.</p><div class="lookup"><input id="find" type="search" aria-label="Find someone" placeholder="Search names or nicknames" autocomplete="off"><span role="status" id="count"></span></div><div id="diagram"></div><p class="aside">Family accounts are the starting point. Records help us check the details.</p></section>
 <section id="stories"><div class="kicker">02 &nbsp; / &nbsp; Family stories</div><div class="heading"><h2>Through the years</h2><a href="#namesake">How Adrian got his name ↓</a></div>
 <article class="story" id="oxanna"><time>1920 · Anniston</time><div><h3>Before Naomi was “Neomi”</h3>
 <p>Look for seven-year-old <b>Neoma</b> on sheet 8B. Ten years later, a girl listed as “Neomi,” 18, appears in the same Alabama ward with a family whose names follow the same pattern. In Cleveland in 1950, we find Naomi, 38, living with Willie L. and Mattie.</p>
@@ -208,7 +236,7 @@ footer{padding-bottom:calc(98px + env(safe-area-inset-bottom))}
 <p>By the time his younger brother’s bicycle disappeared, Darnell was old enough to drive. He’d warned his brother about leaving the bike outside. Now he went looking for it.</p>
 <p>A friend in the neighborhood gave Darnell a lead. He followed it, got the bike back and put it in the trunk of his car. When he pulled up at home, he opened the trunk and handed the bicycle back to his brother. His brother started to cry and hugged him.</p><a href="https://soundcloud.com/northcentral_mn/2026-11-20-ncu-chapel-dr#t=11:34">Hear Darnell tell the story · 11:34&nbsp;<svg aria-hidden="true" width=".8em" height=".8em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 13 13 3M4 3h9v9"/></svg></a> <a href="https://soundcloud.com/northcentral_mn/2026-11-20-ncu-chapel-dr#t=13:09">Jump to the homecoming · 13:09&nbsp;<svg aria-hidden="true" width=".8em" height=".8em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
 <p class="credit">North Central University Chapel · November 20, 2026</p>
-<p>Adrian identifies his dad’s younger brother as <b>Jason Williams</b>. Darnell calls him his younger brother in this story. We’re still checking whether Jason is the “Uncle Jay” mentioned in a family message.</p>
+<p>Adrian identifies his dad’s younger brother as <b>Jason Williams</b>. Darnell calls him his younger brother in this story. The tree treats “Uncle J” as Jason. The earlier message about “Uncle Jay” may refer to him too.</p>
 <a class="pill" href="https://family-archive-notes.dkawjr.chatgpt.site/#about=The%20missing%20bicycle%20in%20Cleveland" rel="noreferrer">Share a memory of the brothers</a></div></article>
 <article class="story"><time>Family memories</time><div><h3>Harvey, Uncle Bud and Aunt Evelyn</h3><p>The family called William Harvey by his middle name. His father went by Uncle Bud. That’s how two generations of Williams men with similar names become easy to tell apart in conversation. Harvey’s siblings included Ella, Brenda and a cousin everyone knew as Puttin’.</p><button data-id="bud">Meet Uncle Bud’s family →</button></div></article><article class="story" id="ordination"><time>1992 · Ministry</time><div><h3>The bishop who ordained Darnell</h3>
 <p>In a 2024 talk, Darnell was telling students about the history of Pentecostal churches in Cleveland when he reached a name he knew personally. Bishop <b>Robert L. Chapman</b>, he said, was the man who ordained him. The <a href="https://www.nbfag.org/darnell-williams">National Black Fellowship biography</a> dates Darnell’s ordination to 1992.</p>
@@ -602,4 +630,4 @@ footer{padding-bottom:calc(98px + env(safe-area-inset-bottom))}
 </section></main>
 <footer><span>Compiled by Darnell Keith Adrian Williams · Imagined river landscape</span><a href="#top">Back to top ↑</a></footer>
 <dialog id="modal" aria-labelledby="title"><button id="close" aria-label="Close">×</button><div id="content"></div></dialog>
-<script src="archive.js?v=89"></script></body></html>
+<script src="archive.js?v=90"></script></body></html>

@@ -13,7 +13,7 @@ larry:['Larry Davis','Paternal grandfather','d','Darnell Keith says he inherited
 kim:['Kim Charlene Williams','Mother','s','Born Kim Charlene Simmons in Georgetown, British Guiana. Charlene earned a theology diploma in Trinidad, a bachelor’s degree at Holmes in Greenville and a master’s at Indiana Wesleyan. As classmates, she made Darnell a dinner he still talks about, chicken curry and roti. Darnell recalls that their New Testament professor, Dr. Richard Waters, officiated their wedding. Darnell remembers preaching in a rented YWCA room. He calls Charlene and his mother-in-law the church’s first two members. She wrote Soul Quest and spoke in Barbados in 2019. Her uncle Burton Ross mentored her early in ministry and later influenced Darnell’s path into the Assemblies of God. Known as Pastor Charlene, she married Darnell in 1993 and pastored with him in Columbus and Lima. In 2025 North Central reported that she was teaching, working at its preaching institute and pursuing a doctorate.','ear unknown ross deb mit troy dad me'],
 dad:['Darnell Keith Williams','Father','w','Gwen’s son remembers his great-grandmother Mattie and growing up close to his cousins. His recollections helped us trace the Williams surname through Gwen and Naomi. He remembers tasting curry for the first time when Charlene cooked for him. He remembers Dr. Richard Waters as both their professor and the minister who married them. He remembers finding faith at 16 in Cleveland and feeling called to ministry at 19. He recalls that Bishop Robert L. Chapman ordained him. The National Black Fellowship dates his ordination to 1992. He earned a pastoral ministry degree at Holmes, served with Charlene in Ohio, turned his Doctor of Ministry project into Wings to Rise and became North Central University’s president in 2025. He served as executive treasurer and vice president of the National Black Fellowship before becoming its president in January 2025. A week after his September 26 inauguration, he thanked the university community on behalf of Charlene and himself.','gwen larry jason kim me'],
 me:['Darnell Keith Adrian Williams','Family storyteller','s','Also known as Adrian or Darnell Jr. Born in Columbus, Ohio. His mother’s 2019 conference biography mentions he was in college while his parents pastored in Lima. At ADVANCE 2026, the conference his dad hosted, Adrian led a workshop on AI and the church. His mom spoke about passing faith to the next generation. This archive began with questions about the people behind the family names, a few Ancestry screenshots and messages from Dad.','kim dad'],
-jason:['Jason Williams','Uncle · Dad’s brother','w','Adrian identifies Jason as his dad’s younger brother, about five years his junior. In a chapel talk Darnell remembers looking for his younger brother’s bicycle in Cleveland. We’re still checking whether Jason was the Uncle Jay in a family message.','dad'],
+jason:['Jason Williams','Uncle J · Dad’s brother','w','Adrian identifies Jason as his dad’s younger brother, about five years his junior. In a chapel talk Darnell remembers looking for his younger brother’s bicycle in Cleveland. We’ve tentatively matched the nickname Uncle J to Jason.','dad'],
 deb:['Debbie Thompson','Mom’s sibling','s','One of the siblings Kim’s family remembers. We would love to add a story about their childhood.','kim mit troy'],
 mit:['Mitchin Simmons','Mom’s sibling','s','Kim’s sibling. Two church publications list a Mitchin Simmons in Barbados. One gives the middle initial O. We’re checking whether the entries refer to the person our family remembers.','kim deb troy'],
 troy:['Troy Simmons','Mom’s sibling','s','Part of Kim’s large family. A photo with the siblings’ names would help fill in this branch.','kim deb mit'],
@@ -34,20 +34,46 @@ function card(id,extra=''){
  const [n,r,c]=people[id],a=n.split(' ')
  return '<button class="person '+c+' '+extra+'" data-id="'+id+'"><span class="plus" aria-hidden="true">+</span><span class="mark" aria-hidden="true">'+(id==='unknown'?'?':a[0][0]+a.at(-1)[0])+'</span><span class="name">'+n+'</span><span class="rel">'+r+'</span></button>'
 }
+const rossKin={ruby:'Ruby Ross',yvonne:'Yvonne David',valerie:'Valerie Ross',monica:'Monica Ross',felicia:'Felicia Richards',rudolph:'Rudolph Ross'}
+for(const [id,name] of Object.entries(rossKin)){
+ const role=id==='rudolph'?'brother':'sister'
+ people[id]=[name,'Bishop Ross’s '+role,'s','Bishop Burton Alphonso Ross Sr.’s obituary names '+name+' as his '+role+'. The family is still tracing how Charlene’s parents connect to this generation.','ross '+Object.keys(rossKin).filter(k=>k!==id).join(' ')]
+}
+people.ross[4]+=' '+Object.keys(rossKin).join(' ')
+const kinChildren={kim:['me'],dad:['me'],deb:[],mit:[],troy:[],jason:[]}
+function contribute(topic,label,ref='cousins'){
+ const args=new URLSearchParams({action:'story',about:topic,from:ref})
+ return '<a class="kinMore" rel="noreferrer" href="'+$('#share').href+'#'+args+'">'+label+'</a>'
+}
+function kinTools(id,ref){
+ const name=people[id][0]
+ return '<div class="kinTools">'+contribute(name+' — children and their families','+ Add children',ref)+contribute(name+' — partner or spouse','+ Add partner',ref)+'</div>'
+}
+function kinRow(id){
+ const kids=kinChildren[id]
+ return '<div class="kinRow">'+card(id)+(kids.length?'<div class="kinChild">'+kids.map(k=>card(k)).join('')+'</div>':'')+kinTools(id,'cousins')+'</div>'
+}
+function kinSide(mom){
+ const parent=mom?'kim':'dad',name=mom?'Kim':'Darnell'
+ return '<div class="kinSide '+(mom?'':'dads')+'"><div class="kinRoot"><button data-parent="'+parent+'">'+name+'</button> · '+(mom?'Mom’s siblings':'Dad’s brother')+'</div>'+(mom?['deb','mit','troy']:['jason']).map(kinRow).join('')+(mom?contribute('Kim Charlene Simmons — brothers and sisters','+ Add another sibling'):'<p>We think Uncle J is Jason. His dad recalls looking for his younger brother’s bicycle in Cleveland.</p><a class="kinMore" href="#bicycle">Read the bicycle story →</a>')+'</div>'
+}
+function cousins(){
+ return '<section class="kin" id="cousins"><div class="kicker">Both sides of the family</div><h3>Aunts, uncles &amp; cousins</h3><p>Choose a relative below. Say or type everyone’s names in one go, including nicknames and how they’re related. We’ll check the connections before adding names to the tree.</p><div class="kinGrid">'+kinSide(true)+kinSide(false)+'</div></section>'
+}
 const branches=[[],[
 ['Great-great-grandparents','will mattie'],
 ['Their children and Aunt Evelyn','naomi francis bud eve'],
 ['Naomi’s daughters','gwen betty'],
 ['Uncle Bud and Evelyn’s children','harvey ella brenda puttin'],
-['Will’s cousin in Anniston · 1920','bessie'],['Dad and his brother','dad jason'],['Storyteller','me']],
-[['Mom’s parents','ear unknown'],['Mom’s uncle · Family connection under study','ross'],['Mom and some of her siblings','kim deb mit troy'],['Storyteller','me']],
+['Will’s cousin in Anniston · 1920','bessie'],['Dad','dad'],['Storyteller','me']],
+[['Mom’s parents','ear unknown'],['Mom’s uncle · Family connection under study','ross'],['Mom','kim'],['Storyteller','me']],
 [['Grandfather','larry'],['His son','dad'],['Storyteller','me']],
-[['Charlene’s uncle · Bishop Ross of Florence and his wife','ross bernice'],['Four of his eleven children named in local and church records','paul mark dexter andrew'],['His niece and mentee · Which parent connects them is still unknown','kim']]]
+[['Charlene’s uncle · Bishop Ross of Florence and his wife','ross bernice'],['His five sisters and brother · Named in his obituary','ruby yvonne valerie monica felicia rudolph'],['Four of his eleven children named in local and church records','paul mark dexter andrew'],['His niece and mentee · Which parent connects them is still unknown','kim']]]
 function cards(ids){return '<div class="leaf">'+ids.map(id=>card(id)).join('')+'</div>'}
 function branch(i){return branches[i].map(([title,ids])=>'<div class="generation"><h3>'+title+'</h3>'+cards(ids.split(' '))+'</div>').join('')}
 const find=$('#find')
 function normalize(s){return s.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g,'')}
-const aliases={bessie:'Hendricks Bessie Hendrix Anniston',bernice:'Bernice Ross Bernice Camille Ross Babbs',andrew:'Andrew Ross Burton A Ross Jr',paul:'Paul Ross',mark:'Mark Ross',dexter:'Dexter Ross',mit:"Mitchin O. Simmons Barbados",naomi:'Neoma Neomi Williams Anniston Oxanna',ross:'Bishop Burton Alphonso Ross Sr. Guyana Florence',bud:'Uncle Bud William Williams Jr',gwen:'Gwen',kim:'Kim Charlene Simmons Kim Simmons Charlene Simmons Charlene Williams',dad:'Bishop Williams Dr Darnell K Williams Sr',me:'Darnell Jr Adrian Williams',mattie:'Mattie Williams',francis:'Mattie Frances',harvey:'Willie Harvey Williams',eve:'Aunt Evelyn',betty:'Aunt Betty',will:'Willie Williams Anniston Will Williams',puttin:'Puttin',larry:'Larry Darnell Davis veteran Vietnam'}
+const aliases={jason:'Uncle J Uncle Jay Jason Williams',bessie:'Hendricks Bessie Hendrix Anniston',bernice:'Bernice Ross Bernice Camille Ross Babbs',andrew:'Andrew Ross Burton A Ross Jr',paul:'Paul Ross',mark:'Mark Ross',dexter:'Dexter Ross',mit:"Mitchin O. Simmons Barbados",naomi:'Neoma Neomi Williams Anniston Oxanna',ross:'Bishop Burton Alphonso Ross Sr. Guyana Florence',bud:'Uncle Bud William Williams Jr',gwen:'Gwen',kim:'Kim Charlene Simmons Kim Simmons Charlene Simmons Charlene Williams',dad:'Bishop Williams Dr Darnell K Williams Sr',me:'Darnell Jr Adrian Williams',mattie:'Mattie Williams',francis:'Mattie Frances',harvey:'Willie Harvey Williams',eve:'Aunt Evelyn',betty:'Aunt Betty',will:'Willie Williams Anniston Will Williams',puttin:'Puttin',larry:'Larry Darnell Davis veteran Vietnam'}
 find.oninput=()=>{
  const q=normalize(find.value)
  if(!q){draw(0);return}
@@ -59,9 +85,9 @@ find.oninput=()=>{
 function draw(i){
  find.value=''
  $('#count').textContent=Object.keys(people).length+' profiles'
- document.querySelectorAll('.group button').forEach((b,j)=>{b.setAttribute('aria-pressed',j===i);b.onclick=()=>draw(j)})
- diagram.innerHTML=i?branch(i):
- '<div class="row"><div class="pair">'+card('ear')+card('unknown')+'</div><div class="pair">'+card('gwen')+card('larry')+'</div></div><div class="row parents">'+card('kim')+card('dad')+'</div>'+card('me','me')
+ document.querySelectorAll('.group button').forEach((b,j)=>{b.setAttribute('aria-pressed',j===i);b.onclick=()=>{draw(j);if(j===5||location.hash==='#cousins')history.replaceState(null,'',j===5?'#cousins':'#tree')}})
+ diagram.innerHTML=i===5?cousins():i?branch(i)+(i===1||i===2?'<div class="kin">'+kinSide(i===2)+'</div>':''):
+ '<div class="row"><div class="pair">'+card('ear')+card('unknown')+'</div><div class="pair">'+card('gwen')+card('larry')+'</div></div><div class="row parents">'+card('kim')+card('dad')+'</div>'+card('me','me')+cousins()
 }
 draw(0)
 function show(html){
@@ -106,8 +132,12 @@ const questions={
  mark:'What do you remember about Mark and his brothers in Florence?',
  dexter:'Who remembers the day Dexter and his brothers were photographed for the newspaper?',
  dad:'What do you remember about graduation day at Holmes? Do you have a program or a copy of the college magazine, Truth in Love?',
- jason:'Who did the family call Uncle Jay? What do you remember about him and Darnell growing up?',
+ jason:'Who belongs in Uncle J’s family? Tell us their names and how everyone is related.',
  me:'Which family story should Adrian hear next, and who first told it to you?'
+}
+for(const [id,name] of Object.entries(rossKin)){
+ sources[id]='ross-records'
+ questions[id]='How did you know '+name+'? Who else belongs in this branch?'
 }
 function profile(id){
  const [n,r,c,story,ids]=people[id]
@@ -382,10 +412,12 @@ function profile(id){
  const fix=correction(n,'person-'+id)
  fix.className='pill'
  actions.append($('#remember'),fix,link)
+ if(['deb','mit','troy','jason'].includes(id))actions.insertAdjacentHTML('beforeend',kinTools(id,'person-'+id))
+ if(id==='kim'||id==='dad')actions.insertAdjacentHTML('beforeend',contribute(n+' — siblings and their families','+ Add family','person-'+id))
  box.append(label,question,actions)
  content.querySelector('p').after(box)
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)profile(b.dataset.id)})
+document.addEventListener('click',e=>{const b=e.target.closest('[data-id],[data-parent]');if(b)profile(b.dataset.id||b.dataset.parent)})
 $('#close').onclick=()=>modal.close()
 modal.onclick=e=>{if(e.target===modal&&e.clientX<modal.getBoundingClientRect().left)modal.close()}
 function showAges(key='will-ages'){
@@ -394,7 +426,8 @@ function showAges(key='will-ages'){
 }
 function route(){
  const key=location.hash.slice(1)
- if(key==='will-ages'||key==='greenville-1900'||key==='greenville-1880'||key==='davisville'||key==='doyle')showAges(key)
+ if(key==='cousins'){draw(5);$('#cousins').scrollIntoView({block:'start'})}
+ else if(key==='will-ages'||key==='greenville-1900'||key==='greenville-1880'||key==='davisville'||key==='doyle')showAges(key)
  else if(key.startsWith('person-')&&Object.hasOwn(people,key.slice(7)))profile(key.slice(7))
  else if(document.getElementById(key)?.tagName==='DETAILS')reveal(key)
 }

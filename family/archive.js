@@ -14,7 +14,12 @@ naomi:['Naomi Williams','Great-grandmother','w','Mother of Gwendolyn and Betty. 
 betty:['Betty','Great-aunt','w','Gwen’s sister and one of the family’s storytellers. Betty shared what she knew about Mattie Jenkins’s parents.','naomi gwen'],
 mattie:['Mattie Jenkins Williams','2nd great-grandmother','w','Family members remember her birth name as Jenkins. Two Cleveland notices appear to describe her January 1972 funeral. Her great-grandson Darnell remembers a childhood photograph with her.','will naomi bud francis'],
 will:['William Williams','2nd great-grandfather','w','Known as Willie. The family remembers him as Mattie’s husband and the father of Naomi, Willie Jr. and Mattie Francis. The older generations suggested by online trees are still under review.','mattie naomi bud francis'],
-bud:['Willie Williams Jr.','Great-granduncle','w','Everyone called him Uncle Bud. His wife was Evelyn. The family remembers their children William Harvey, Ella, Brenda and a cousin known as Puttin’. Family testimony places Bud’s death in 1992.','naomi francis mattie will'],
+bud:['Willie Williams Jr.','Great-granduncle','w','Everyone called him Uncle Bud. His wife was Evelyn. The family remembers their children William Harvey, Ella, Brenda and a cousin known as Puttin’. Family testimony places Bud’s death in 1992.','eve harvey ella brenda puttin naomi francis mattie will'],
+eve:['Evelyn','Great-grandaunt by marriage','w','Known as Aunt Evelyn. The family remembers her and Uncle Bud as the parents of William Harvey, Ella, Brenda and a fourth child remembered by a nickname. We don’t yet know her birth surname.','bud harvey ella brenda puttin'],
+harvey:['William Harvey Williams','First cousin twice removed','w','The family called him Harvey, his middle name. The messages use both William and Willie. An inscription or a family program might settle how he wrote his name.','bud eve ella brenda puttin'],
+ella:['Ella','First cousin twice removed','w','One of Uncle Bud and Evelyn’s children. Darnell Keith remembers how close he was to Ella’s and Brenda’s children growing up.','bud eve harvey brenda puttin'],
+brenda:['Brenda','First cousin twice removed','w','Brenda is a cousin of Gwen and Betty. The family associates her branch with Cleveland. A family gathering photo might help name the next generation.','bud eve harvey ella puttin'],
+puttin:['Cousin Puttin’','First cousin twice removed','w','The nickname survived in the family story. We’re looking for the name this cousin used outside the family.','bud eve harvey ella brenda'],
 francis:['Mattie Francis Williams','Great-grandaunt','w','Naomi’s sister died young, according to family recollections. Her name may also have been written Frances.','naomi bud mattie will']
 }
 const $=s=>document.querySelector(s),diagram=$('#diagram'),modal=$('#modal'),content=$('#content')
@@ -22,10 +27,32 @@ function card(id,extra=''){
  const [n,r,c]=people[id],a=n.split(' ')
  return '<button class="person '+c+' '+extra+'" data-id="'+id+'"><span class="plus" aria-hidden="true">+</span><span class="mark" aria-hidden="true">'+(id==='unknown'?'?':a[0][0]+a.at(-1)[0])+'</span><span class="name">'+n+'</span><span class="rel">'+r+'</span></button>'
 }
-const branches=['','will mattie naomi bud francis gwen betty dad jason me','ear unknown kim deb mit troy me','larry dad me']
+const branches=[[],[
+['Great-great-grandparents','will mattie'],
+['Their children and Aunt Evelyn','naomi francis bud eve'],
+['Naomi’s daughters','gwen betty'],
+['Uncle Bud and Evelyn’s children','harvey ella brenda puttin'],
+['Dad and his brother','dad jason'],['Storyteller','me']],
+[['Mom’s parents','ear unknown'],['Mom and some of her siblings','kim deb mit troy'],['Storyteller','me']],
+[['Grandfather','larry'],['His son','dad'],['Storyteller','me']]]
+function cards(ids){return '<div class="leaf">'+ids.map(id=>card(id)).join('')+'</div>'}
+function branch(i){return branches[i].map(([title,ids])=>'<div class="generation"><h3>'+title+'</h3>'+cards(ids.split(' '))+'</div>').join('')}
+const find=$('#find')
+function normalize(s){return s.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g,'')}
+const aliases={bud:'Uncle Bud William Williams Jr',gwen:'Gwen',kim:'Kim Charlene Simmons Kim Simmons',mattie:'Mattie Williams',francis:'Mattie Frances',harvey:'Willie Harvey Williams',eve:'Aunt Evelyn',betty:'Aunt Betty',will:'Willie Williams',puttin:'Puttin',larry:'veteran Vietnam'}
+find.oninput=()=>{
+ const q=normalize(find.value)
+ if(!q){draw(0);return}
+ document.querySelectorAll('.group button').forEach(b=>b.setAttribute('aria-pressed','false'))
+ const hits=Object.keys(people).filter(id=>[people[id][0],people[id][1],aliases[id]||''].some(field=>normalize(field).includes(q)))
+ diagram.innerHTML=hits.length?cards(hits):'<p>No matching profile. Try a first name, a nickname or a relationship.</p>'
+ $('#count').textContent=hits.length+' found'
+}
 function draw(i){
+ find.value=''
+ $('#count').textContent=Object.keys(people).length+' profiles'
  document.querySelectorAll('.group button').forEach((b,j)=>{b.setAttribute('aria-pressed',j===i);b.onclick=()=>draw(j)})
- diagram.innerHTML=i?'<div class="leaf">'+branches[i].split(' ').map(id=>card(id)).join('')+'</div>':
+ diagram.innerHTML=i?branch(i):
  '<div class="row"><div class="pair">'+card('ear')+card('unknown')+'</div><div class="pair">'+card('gwen')+card('larry')+'</div></div><div class="row parents">'+card('kim')+card('dad')+'</div>'+card('me','me')
 }
 draw(0)
@@ -35,10 +62,33 @@ function show(html){
  modal.scrollTop=0
  $('#close').focus()
 }
+const sources={larry:'service',unknown:'gdf',ear:'guiana',kim:'school',dad:'school',gwen:'naomi',naomi:'naomi',betty:'naomi',bud:'bud',eve:'bud',harvey:'bud',ella:'bud',brenda:'bud',puttin:'bud',mattie:'mattie',francis:'francis',will:'willie',mit:'guiana',deb:'guiana',troy:'guiana'}
+function reveal(key){
+ const el=document.getElementById(key)
+ if(!el)return
+ el.open=true
+ el.scrollIntoView({block:'start'})
+ el.querySelector('summary').focus({preventScroll:true})
+}
 function profile(id){
  const [n,r,c,story,ids]=people[id]
  show('<div class="kicker">'+r+'</div><h2 id="title">'+n+'</h2><p>'+story+'</p><p class="kicker">Family connections</p><div class="actions">'+ids.split(' ').map(k=>'<button class="pill" data-id="'+k+'">'+people[k][0]+'</button>').join('')+'</div><div class="actions"><button class="pill solid" id="remember">Share a memory →</button></div>')
  $('#remember').onclick=()=>memory(n)
+ if(sources[id]){
+ const button=document.createElement('button')
+ button.className='pill'
+ button.textContent='Related records ↓'
+ button.onclick=()=>{modal.close();reveal(sources[id])}
+ $('#remember').after(button)
+ }
+ const link=document.createElement('button')
+ link.className='pill'
+ link.textContent='Copy profile link'
+ link.onclick=async()=>{
+ const url=location.href.split('#')[0]+'#person-'+id
+ try{await navigator.clipboard.writeText(url);link.textContent='Link copied'}catch{window.prompt('Copy this profile link',url)}
+ }
+ $('#remember').parentElement.append(link)
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)profile(b.dataset.id)})
 $('#close').onclick=()=>modal.close()
@@ -46,7 +96,7 @@ modal.onclick=e=>{if(e.target===modal&&e.clientX<modal.getBoundingClientRect().l
 $('#share').onclick=()=>memory('')
 function memory(name){
  show('<div class="kicker">Our family archive</div><h2 id="title">Share a memory</h2><p>Write a story or correction, then send it to Darnell in your usual messaging app. Nothing is posted or saved here.</p><textarea aria-label="Your memory" rows="5" placeholder="Who was there? What do you remember?">'+(name?'About '+name+' — ':'')+'</textarea><div class="actions"><button class="pill solid" id="copy">Copy message</button>'+(navigator.share?'<button class="pill" id="send">Share via…</button>':'')+'</div><p role="status"></p>')
- const field=$('textarea'),msg=$('[role=status]')
+ const field=$('textarea'),msg=$('dialog [role=status]')
  async function send(copy){
   if(!field.value.trim()||field.value.trim().endsWith('—')){msg.textContent='Add your memory first.';field.focus();return}
   try{if(copy){await navigator.clipboard.writeText(field.value);msg.textContent='Copied. Paste it into a message to Darnell.'}else await navigator.share({text:field.value})}
@@ -55,3 +105,11 @@ function memory(name){
  $('#copy').onclick=()=>send(true)
  if($('#send'))$('#send').onclick=()=>send(false)
 }
+
+function route(){
+ const key=location.hash.slice(1)
+ if(key.startsWith('person-')&&Object.hasOwn(people,key.slice(7)))profile(key.slice(7))
+ else if(document.getElementById(key)?.tagName==='DETAILS')reveal(key)
+}
+window.addEventListener('hashchange',route)
+route()

@@ -3,9 +3,9 @@ ear:['Earleen Simmons','Maternal grandmother','s','Kim’s mother in the Georget
 unknown:['Name unknown','Maternal grandfather','s','A relative recalls the name Joseph, which could be a first name or surname. The family remembers a possible connection to the Guyana Defence Force. His identity and service remain open questions.','kim'],
 gwen:['Gwendolyn Williams','Paternal grandmother','w','Known as Gwen. Naomi’s daughter and Betty’s sister, she passed the Williams name to her son Darnell Keith.','naomi betty dad'],
 larry:['Larry Davis','Paternal grandfather','d','Darnell Keith’s birth father, according to family testimony. The family remembers Larry as a veteran and thinks he served in Vietnam. We have no verified service record yet. A hometown, middle initial or unit would help.','dad'],
-kim:['Kim Charlene Williams','Mother','s','Born Kim Charlene Simmons in Georgetown, British Guiana. Kim lived in Greenville, South Carolina and attended both Holmes College of the Bible and the West Indies School of Theology.','ear unknown deb mit troy me'],
-dad:['Darnell Keith Williams','Father','w','Gwen’s son remembers his great-grandmother Mattie and growing up close to his cousins. His recollections helped us trace the Williams surname through Gwen and Naomi. He attended Holmes College of the Bible.','gwen larry jason me'],
-me:['Darnell Keith Adrian Williams','Family storyteller','s','Born in Columbus, Ohio. This archive began with questions about the people behind the family names, a few Ancestry screenshots and messages from Dad.','kim dad'],
+kim:['Kim Charlene Williams','Mother','s','Born Kim Charlene Simmons in Georgetown, British Guiana. Kim lived in Greenville, South Carolina and attended both Holmes College of the Bible and the West Indies School of Theology. Known as Pastor Charlene, she married Darnell in 1993 and pastored with him in Columbus and Lima.','ear unknown deb mit troy dad me'],
+dad:['Darnell Keith Williams','Father','w','Gwen’s son remembers his great-grandmother Mattie and growing up close to his cousins. His recollections helped us trace the Williams surname through Gwen and Naomi. Born in Cleveland, he earned a pastoral ministry degree at Holmes, served with Charlene in Ohio and became North Central University’s president in 2025.','gwen larry jason kim me'],
+me:['Darnell Keith Adrian Williams','Family storyteller','s','Also known as Adrian or Darnell Jr. Born in Columbus, Ohio. This archive began with questions about the people behind the family names, a few Ancestry screenshots and messages from Dad.','kim dad'],
 jason:['Jason Williams','Uncle · Dad’s brother','w','About five years younger than Darnell Keith. A message mentions an Uncle Jay. We’re checking whether that was Jason.','dad'],
 deb:['Debbie Thompson','Mom’s sibling','s','One of the siblings Kim’s family remembers. We would love to add a story about their childhood.','kim mit troy'],
 mit:['Mitchin Simmons','Mom’s sibling','s','One of Kim’s siblings. We’re looking for family memories and the spelling used in school records.','kim deb troy'],
@@ -39,7 +39,7 @@ function cards(ids){return '<div class="leaf">'+ids.map(id=>card(id)).join('')+'
 function branch(i){return branches[i].map(([title,ids])=>'<div class="generation"><h3>'+title+'</h3>'+cards(ids.split(' '))+'</div>').join('')}
 const find=$('#find')
 function normalize(s){return s.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g,'')}
-const aliases={bud:'Uncle Bud William Williams Jr',gwen:'Gwen',kim:'Kim Charlene Simmons Kim Simmons',mattie:'Mattie Williams',francis:'Mattie Frances',harvey:'Willie Harvey Williams',eve:'Aunt Evelyn',betty:'Aunt Betty',will:'Willie Williams',puttin:'Puttin',larry:'veteran Vietnam'}
+const aliases={bud:'Uncle Bud William Williams Jr',gwen:'Gwen',kim:'Kim Charlene Simmons Kim Simmons Charlene Simmons Charlene Williams',dad:'Bishop Williams Dr Darnell K Williams Sr',me:'Darnell Jr Adrian Williams',mattie:'Mattie Williams',francis:'Mattie Frances',harvey:'Willie Harvey Williams',eve:'Aunt Evelyn',betty:'Aunt Betty',will:'Willie Williams',puttin:'Puttin',larry:'veteran Vietnam'}
 find.oninput=()=>{
  const q=normalize(find.value)
  if(!q){draw(0);return}
@@ -62,7 +62,7 @@ function show(html){
  modal.scrollTop=0
  $('#close').focus()
 }
-const sources={larry:'service',unknown:'gdf',ear:'guiana',kim:'school',dad:'school',gwen:'naomi',naomi:'naomi',betty:'naomi',bud:'bud',eve:'bud',harvey:'bud',ella:'bud',brenda:'bud',puttin:'bud',mattie:'mattie',francis:'francis',will:'check1950',mit:'guiana',deb:'guiana',troy:'guiana'}
+const sources={larry:'service',unknown:'gdf',ear:'guiana',kim:'school',dad:'ministry-records',me:'ministry-records',gwen:'naomi',naomi:'naomi',betty:'naomi',bud:'bud',eve:'bud',harvey:'bud',ella:'bud',brenda:'bud',puttin:'bud',mattie:'mattie',francis:'francis',will:'check1950',mit:'guiana',deb:'guiana',troy:'guiana'}
 function reveal(key){
  const el=document.getElementById(key)
  if(!el)return
@@ -73,6 +73,14 @@ function reveal(key){
 function profile(id){
  const [n,r,c,story,ids]=people[id]
  show('<div class="kicker">'+r+'</div><h2 id="title">'+n+'</h2><p>'+story+'</p><p class="kicker">Family connections</p><div class="actions">'+ids.split(' ').map(k=>'<button class="pill" data-id="'+k+'">'+people[k][0]+'</button>').join('')+'</div><div class="actions"><button class="pill solid" id="remember">Share a memory →</button></div>')
+ if(['kim','dad','me'].includes(id)){
+ const storyLink=document.createElement('a')
+ storyLink.href='#ministry'
+ storyLink.className='pill'
+ storyLink.textContent='Follow the ministry years'
+ storyLink.onclick=()=>modal.close()
+ $('#remember').parentElement.prepend(storyLink)
+ }
  if(['naomi','mattie','francis','betty','will'].includes(id)){
  const read=document.createElement('a')
  read.className='pill'

@@ -221,7 +221,11 @@ function profile(id){
  bee.className='pill'
  bee.textContent='Compare Bee and Bessie'
  bee.onclick=()=>modal.close()
- $('#remember').parentElement.append(bee)
+ const oxford=bee.cloneNode(false)
+ oxford.href='#oxford-hendrix'
+ oxford.textContent='Jenkins and Hendrix in Oxford'
+ oxford.onclick=()=>modal.close()
+ $('#remember').parentElement.append(bee,oxford)
  $('#remember').parentElement.prepend(census)
  }
  if(['will','mattie','naomi','bud','francis'].includes(id)){

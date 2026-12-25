@@ -17,7 +17,7 @@ jason:['Jason Williams','Uncle · Dad’s brother','w','Adrian identifies Jason 
 deb:['Debbie Thompson','Mom’s sibling','s','One of the siblings Kim’s family remembers. We would love to add a story about their childhood.','kim mit troy'],
 mit:['Mitchin Simmons','Mom’s sibling','s','Kim’s sibling. Two church publications list a Mitchin Simmons in Barbados. One gives the middle initial O. We’re checking whether the entries refer to the person our family remembers.','kim deb troy'],
 troy:['Troy Simmons','Mom’s sibling','s','Part of Kim’s large family. A photo with the siblings’ names would help fill in this branch.','kim deb mit'],
-naomi:['Naomi Williams','Great-grandmother','w','Mother of Gwendolyn and Betty. In a 2021 chapel talk, Darnell Keith named Naomi as his grandmother. Family members remember her brother as Uncle Bud and her sister as Mattie Francis. The 1954 and 1955 Cleveland directories put a Naomi at the family’s 1950 address and list her work for the County Welfare Department. A 1974 listing for an office worker with the same employer may also be hers. A possible December 29, 1911 birthday fits her census age. A February 1978 notice mentions Betty. We’re checking whether both records belong to her.','mattie will gwen betty bud francis'],
+naomi:['Naomi Williams','Great-grandmother','w','Mother of Gwendolyn and Betty. In a 2021 chapel talk, Darnell Keith named Naomi as his grandmother. Family members remember her brother as Uncle Bud and her sister as Mattie Francis. A likely 1950 census match places Naomi at a nursing home as an attendant. The 1954 and 1955 Cleveland directories put a Naomi at the family’s 1950 address and list her work for the County Welfare Department. A 1974 listing for an office worker with the same employer may also be hers. A possible December 29, 1911 birthday fits her census age. A February 1978 notice mentions Betty. We’re checking whether both records belong to her.','mattie will gwen betty bud francis'],
 betty:['Betty','Great-aunt','w','Gwen’s sister and one of the family’s storytellers. Betty shared what she knew about Mattie Jenkins’s parents. A granddaughter called Betty Lou was already twelve in the spring of 1950. The ages are close to the family’s recollection, but we still need a record linking her to Gwen.','naomi gwen'],
 mattie:['Mattie Jenkins Williams','2nd great-grandmother','w','Family members remember her birth name as Jenkins. The 1920 and 1930 censuses both give Alabama as her father’s birthplace and Georgia as her mother’s. In 1930 she worked as a laundress at home. The 1910 census helps rule out another Mattie, Freeman Jenkins’s wife, who was about 16 years older. Two Cleveland notices appear to describe her January 1972 funeral. Her great-grandson Darnell remembers a childhood photograph with her.','will naomi bud francis'],
 will:['William Williams','2nd great-grandfather','w','Known as Willie. The 1920 census lists Will L., 44, in Anniston with his wife, two children and a cousin, Bessie M. Hendrix. In 1930 Will, 50, worked as a laborer on the street railway. All three children were at home with him and Mattie. The household rented in 1920. By 1930 the census records a family-owned home valued at $1,000. The family remembers him as Mattie’s husband and the father of Naomi, Willie Jr. and Mattie Francis. A strong 1950 Cleveland lead names Willie L. Williams, 70, with Mattie, Naomi, a younger Mattie and Betty Lou. The 1951 directory pairs William L. with Mattie. In 1954 she appears as his widow. The military cards for John Williams leave Willie’s parentage unresolved.','mattie naomi bud francis bessie'],
@@ -27,7 +27,7 @@ harvey:['William Harvey Williams','First cousin twice removed','w','The family c
 ella:['Ella','First cousin twice removed','w','One of Uncle Bud and Evelyn’s children. Darnell Keith remembers how close he was to Ella’s and Brenda’s children growing up.','bud eve harvey brenda puttin'],
 brenda:['Brenda','First cousin twice removed','w','Brenda is a cousin of Gwen and Betty. The family associates her branch with Cleveland. The 1974 directory lists a Brenda Williams, a typist for Urban Renewal, at the same home as Willie H., Evelyn and W. Harvey.','bud eve harvey ella puttin'],
 puttin:['Cousin Puttin’','First cousin twice removed','w','The nickname survived in the family story. We’re looking for the name this cousin used outside the family.','bud eve harvey ella brenda'],
-francis:['Mattie Francis Williams','Great-grandaunt','w','Naomi’s sister died young, according to family recollections. A daughter named Mattie, age 22, appears with Naomi in a likely 1950 census match. The 1950 census gives no middle name. The 1930 Anniston card lists Mattie F. Highland Park entry 54287 names a Mattie Williams buried in 1962. It gives no age or relatives to confirm a match.','naomi bud mattie will']
+francis:['Mattie Francis Williams','Great-grandaunt','w','Naomi’s sister died young, according to family recollections. A daughter named Mattie, age 22, appears with Naomi in a likely 1950 census match. The enumerator recorded 48 hours of work as a maid in a private home that week. The 1950 census gives no middle name. The 1930 Anniston card lists Mattie F. Highland Park entry 54287 names a Mattie Williams buried in 1962. It gives no age or relatives to confirm a match.','naomi bud mattie will']
 }
 const $=s=>document.querySelector(s),diagram=$('#diagram'),modal=$('#modal'),content=$('#content')
 function card(id,extra=''){
@@ -81,6 +81,14 @@ function reveal(key){
 function profile(id){
  const [n,r,c,story,ids]=people[id]
  show('<div class="kicker">'+r+'</div><h2 id="title">'+n+'</h2><p>'+story+'</p><p class="kicker">Family connections</p><div class="actions">'+ids.split(' ').map(k=>'<button class="pill" data-id="'+k+'">'+people[k][0]+'</button>').join('')+'</div><div class="actions"><a class="pill solid" id="remember" href="https://family-archive-notes.dkawjr.chatgpt.site/" rel="noreferrer">Share a memory</a></div>')
+ if(id==='naomi'||id==='francis'){
+  const work=document.createElement('a')
+  work.href='#sisters-at-work'
+  work.className='pill'
+  work.textContent='The sisters at work'
+  work.onclick=()=>modal.close()
+  $('#remember').parentElement.prepend(work)
+ }
  if(id==='dad'||id==='jason'){
   const story=document.createElement('a')
   story.href='#bicycle'

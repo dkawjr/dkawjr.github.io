@@ -1,9 +1,10 @@
 const people={
 bessie:['Bessie M. Hendrix','Will’s cousin in the 1920 census','w','Born in Georgia, Bessie lived with Will L. and Mattie Williams in Anniston. The census lists Alabama as the birthplace of both her parents. She and Mattie both earned wages as laundresses. Her index card calls her Will’s cousin. The cards give her age as 18 and the National Archives transcription gives 16. We’re still looking for their shared ancestors.','will'],
 bernice:['Bernice Camille Babbs','Bishop Ross’s wife','s','Bernice married Burton Alphonso Ross in 1962. His obituary calls her his “precious find.” Together they helped start and pastor about eight churches over more than fifty years, including New Life Assembly of God in Florence, South Carolina. We’re still tracing how this couple connects to Charlene’s parents. Their son Andrew learned to teach Sunday school under his father’s guidance.','ross andrew'],
-andrew:['Burton Andrew Ross Jr.','Bishop Ross’s son','s','Born in Guyana to Bishop Burton and Bernice Ross, Andrew taught Sunday school before becoming a youth pastor. His younger brother Paul went on to lead One Church in Lima. He and his wife, Dr. Chakeva Ross, have four children. Andrew was the pastor at New Life in Florence when a fire destroyed the building in 2016. He remembered the seven people baptized there the day before. His father, Bishop Ross, had died three years earlier. Andrew’s account describes how much the congregation still missed him.','ross bernice chakeva paul mark dexter'],
+ruth:['Ruth','Andrew’s sister · Remembered in 2021','s','On his birthday in 2014, Andrew heard his sister Ruth sing Happy Birthday to him. He recalled that she died a week later on March 10. He shared the memory on Mother’s Day seven years later. We don’t yet know Ruth’s surname.','andrew'],
+andrew:['Burton Andrew Ross Jr.','Bishop Ross’s son','s','Born in Guyana to Bishop Burton and Bernice Ross, Andrew taught Sunday school before becoming a youth pastor. Andrew described himself as the eldest of eleven. He remembered his sister Ruth singing to him on his birthday. His younger brother Paul went on to lead One Church in Lima. Andrew and his wife, Dr. Chakeva Ross, have four children. Andrew was the pastor at New Life in Florence when a fire destroyed the building in 2016. He remembered the seven people baptized there the day before. His father, Bishop Ross, had died three years earlier. Andrew’s account describes how much the congregation still missed him.','ross bernice chakeva paul ruth mark dexter'],
 chakeva:['Dr. Chakeva Ross','Andrew’s wife','s','Dr. C serves as executive pastor at The Assembly in Florence. Her Bless-A-Buddy program provides school supplies, winter coats and haircuts for children. She and Andrew have four children.','andrew'],
-paul:['Paul Ross','Andrew’s younger brother','s','In Florence, Darnell named Andrew’s younger brother Paul as the pastor who followed him in Lima. One Church confirms that Paul and Fior moved from Colorado Springs to Ohio. Paul is likely the son listed with Burton, Mark and Dexter in the 1988 newspaper photo index.','andrew fior ross mark dexter dad'],
+paul:['Paul O. Ross','Andrew’s younger brother','s','In 2021 Paul went to Florence for a wedding and preached that Sunday. He introduced Pastor Andrew as his oldest brother. In Florence in 2023, Darnell named Andrew’s younger brother Paul as the pastor who followed him in Lima. One Church confirms that Paul and Fior moved from Colorado Springs to Ohio. Paul is likely the son listed with Burton, Mark and Dexter in the 1988 newspaper photo index.','andrew fior ross mark dexter dad'],
 fior:['Fior Ross','Associate pastor in Lima','s','Fior and Paul moved from Colorado Springs to Lima to lead One Church. The congregation lists Fior as associate pastor and Paul as lead pastor. Together they have four children.','paul'],
 mark:['Mark','Son in the Ross photograph','s','Mark was one of three sons named in the Florence library’s description of a 1988 photograph with Burton Ross. The index gives first names but does not tell us where each son stood.','ross paul dexter andrew'],
 dexter:['Dexter','Son in the Ross photograph','s','The Florence Morning News index names Dexter with his father and brothers Paul and Mark. The photograph is listed on page 6A of the January 16, 1988 issue. The three sons in the caption represent just part of a family of eleven children.','ross paul mark andrew'],
@@ -70,12 +71,12 @@ const branches=[[],[
 ['Will’s cousin in Anniston · 1920','bessie'],['Dad','dad'],['Storyteller','me']],
 [['Mom’s parents','ear unknown'],['Mom’s uncle · Family connection under study','ross'],['Mom','kim'],['Storyteller','me']],
 [['Grandfather','larry'],['His son','dad'],['Storyteller','me']],
-[['Charlene’s uncle · Bishop Ross of Florence and his wife','ross bernice'],['His five sisters and brother · Named in his obituary','ruby yvonne valerie monica felicia rudolph'],['Mark and Dexter · Pictured with Paul in 1988','mark dexter'],['Andrew’s younger brother Paul and Fior · Parents of four in Lima','paul fior'],['Burton and Bernice’s son Andrew and his wife · Parents of four','andrew chakeva'],['His niece and mentee · Which parent connects them is still unknown','kim']]]
+[['Charlene’s uncle · Bishop Ross of Florence and his wife','ross bernice'],['His five sisters and brother · Named in his obituary','ruby yvonne valerie monica felicia rudolph'],['Mark and Dexter · Pictured with Paul in 1988','mark dexter'],['Paul and Fior · Paul calls Andrew his oldest brother','paul fior'],['Burton and Bernice’s son Andrew and his wife · Parents of four','andrew chakeva'],['Andrew’s sister · Remembered in his Mother’s Day message','ruth'],['Charlene · Which parent connects her to Bishop Ross is still unknown','kim']]]
 function cards(ids){return '<div class="leaf">'+ids.map(id=>card(id)).join('')+'</div>'}
 function branch(i){return branches[i].map(([title,ids])=>'<div class="generation"><h3>'+title+'</h3>'+cards(ids.split(' '))+'</div>').join('')}
 const find=$('#find')
 function normalize(s){return s.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g,'')}
-const aliases={jason:'Uncle J Uncle Jay Jason Williams',bessie:'Hendricks Bessie Hendrix Anniston',bernice:'Bernice Ross Bernice Camille Ross Babbs',andrew:'Andrew Ross Burton A Ross Jr',paul:'Paul Ross',mark:'Mark Ross',dexter:'Dexter Ross',mit:"Mitchin O. Simmons Barbados",naomi:'Neoma Neomi Williams Anniston Oxanna',ross:'Bishop Burton Alphonso Ross Sr. Guyana Florence',bud:'Uncle Bud William Williams Jr',gwen:'Gwen',kim:'Kim Charlene Simmons Kim Simmons Charlene Simmons Charlene Williams',dad:'Bishop Williams Dr Darnell K Williams Sr',me:'Darnell Jr Adrian Williams',mattie:'Mattie Williams',francis:'Mattie Frances',harvey:'Willie Harvey Williams',eve:'Aunt Evelyn',betty:'Aunt Betty',will:'Willie Williams Anniston Will Williams',puttin:'Puttin',larry:'Larry Darnell Davis veteran Vietnam'}
+const aliases={jason:'Uncle J Uncle Jay Jason Williams',bessie:'Hendricks Bessie Hendrix Anniston',bernice:'Bernice Ross Bernice Camille Ross Babbs',andrew:'Andrew Ross Burton A Ross Jr',paul:'Paul Ross Paul O Ross',mark:'Mark Ross',dexter:'Dexter Ross',mit:"Mitchin O. Simmons Barbados",naomi:'Neoma Neomi Williams Anniston Oxanna',ross:'Bishop Burton Alphonso Ross Sr. Guyana Florence',bud:'Uncle Bud William Williams Jr',gwen:'Gwen',kim:'Kim Charlene Simmons Kim Simmons Charlene Simmons Charlene Williams',dad:'Bishop Williams Dr Darnell K Williams Sr',me:'Darnell Jr Adrian Williams',mattie:'Mattie Williams',francis:'Mattie Frances',harvey:'Willie Harvey Williams',eve:'Aunt Evelyn',betty:'Aunt Betty',will:'Willie Williams Anniston Will Williams',puttin:'Puttin',larry:'Larry Darnell Davis veteran Vietnam'}
 find.oninput=()=>{
  const q=normalize(find.value)
  if(!q){draw(0);return}
@@ -98,11 +99,13 @@ function show(html){
  modal.scrollTop=0
  $('#close').focus()
 }
-const sources={bessie:'will-index',bernice:'ross-records',andrew:'ross-records',chakeva:'ross-records',paul:'ross-records',fior:'ross-records',mark:'ross-records',dexter:'ross-records',ross:'ross-records',larry:'service',unknown:'gdf',ear:'guiana',kim:'school',dad:'ministry-records',me:'ministry-records',gwen:'remembering-gwen',naomi:'naomi',betty:'naomi',bud:'bud',eve:'bud',harvey:'bud',ella:'bud',brenda:'bud',puttin:'bud',mattie:'mattie',francis:'francis',will:'check1950',mit:'mitchin',deb:'guiana',troy:'guiana'}
+const sources={ruth:'ruth-song',bessie:'will-index',bernice:'ross-records',andrew:'ross-records',chakeva:'ross-records',paul:'ross-records',fior:'ross-records',mark:'ross-records',dexter:'ross-records',ross:'ross-records',larry:'service',unknown:'gdf',ear:'guiana',kim:'school',dad:'ministry-records',me:'ministry-records',gwen:'remembering-gwen',naomi:'naomi',betty:'naomi',bud:'bud',eve:'bud',harvey:'bud',ella:'bud',brenda:'bud',puttin:'bud',mattie:'mattie',francis:'francis',will:'check1950',mit:'mitchin',deb:'guiana',troy:'guiana'}
 function reveal(key){
  const el=document.getElementById(key)
  if(!el)return
- el.open=true
+ for(let node=el;node;node=node.parentElement){
+  if(node.tagName==="DETAILS")node.open=true
+ }
  el.scrollIntoView({block:'start'})
  el.querySelector('summary').focus({preventScroll:true})
 }
@@ -132,6 +135,7 @@ const questions={
  chakeva:'What do you remember about Andrew and Chakeva’s work together in Florence?',
  andrew:'What story did Andrew tell about his parents’ early years in Guyana?',
  fior:'What do you remember about welcoming the Ross family to Lima?',
+ ruth:'What name did Ruth use? Do you remember a song she loved or have a memorial program from March 2014?',
  paul:'Does anyone have the January 1988 newspaper clipping with Paul, his brothers and their father?',
  mark:'What do you remember about Mark and his brothers in Florence?',
  dexter:'Who remembers the day Dexter and his brothers were photographed for the newspaper?',
@@ -209,6 +213,22 @@ function profile(id){
   wages.textContent='The family laundry work'
   wages.onclick=()=>modal.close()
   $('#remember').parentElement.append(wages)
+ }
+ if(id==='andrew'||id==='ruth'){
+  const song=document.createElement('a')
+  song.className='pill'
+  song.href='#ruth-song'
+  song.textContent='Hear Andrew remember Ruth'
+  song.onclick=()=>modal.close()
+  $('#remember').parentElement.prepend(song)
+ }
+ if(['paul','andrew','dexter'].includes(id)){
+  const wedding=document.createElement('a')
+  wedding.className='pill'
+  wedding.href='#paul-wedding'
+  wedding.textContent='Hear the Florence recordings'
+  wedding.onclick=()=>modal.close()
+  $('#remember').parentElement.append(wedding)
  }
  if(id==='bessie'){
  const census=document.createElement('a')

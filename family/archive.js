@@ -365,7 +365,7 @@ function profile(id){
  const greenville=document.createElement('a')
  greenville.className='pill'
  greenville.href='#greenville-1900'
- greenville.textContent='See the Greenville schoolteacher'
+ greenville.textContent='Follow the Greenville household'
  greenville.onclick=()=>{modal.close();showAges('greenville-1900')}
  $('#remember').parentElement.prepend(greenville)
  const oxford=document.createElement('a')
@@ -422,12 +422,12 @@ $('#close').onclick=()=>modal.close()
 modal.onclick=e=>{if(e.target===modal&&e.clientX<modal.getBoundingClientRect().left)modal.close()}
 function showAges(key='will-ages'){
  $('#generations').open=true
- document.getElementById(key).scrollIntoView({block:key==='greenville-1900'||key==='greenville-1880'||key==='davisville'||key==='doyle'?'start':'center'})
+ document.getElementById(key).scrollIntoView({block:key==='greenville-1910'||key==='greenville-1900'||key==='greenville-1880'||key==='davisville'||key==='doyle'?'start':'center'})
 }
 function route(){
  const key=location.hash.slice(1)
  if(key==='cousins'){draw(5);$('#cousins').scrollIntoView({block:'start'})}
- else if(key==='will-ages'||key==='greenville-1900'||key==='greenville-1880'||key==='davisville'||key==='doyle')showAges(key)
+ else if(key==='will-ages'||key==='greenville-1910'||key==='greenville-1900'||key==='greenville-1880'||key==='davisville'||key==='doyle')showAges(key)
  else if(key.startsWith('person-')&&Object.hasOwn(people,key.slice(7)))profile(key.slice(7))
  else if(document.getElementById(key)?.tagName==='DETAILS')reveal(key)
 }

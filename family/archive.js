@@ -97,6 +97,14 @@ function profile(id){
   story.onclick=()=>modal.close()
   $('#remember').parentElement.prepend(story)
  }
+ if(id==='mattie'){
+  const lead=document.createElement('a')
+  lead.href='#jenkins'
+  lead.className='pill'
+  lead.textContent='Compare three Matties in 1900'
+  lead.onclick=()=>{modal.close();reveal('jenkins')}
+  $('#remember').parentElement.prepend(lead)
+ }
  if(id==='mattie'||id==='bessie'||id==='will'){
   const wages=document.createElement('a')
   wages.href='#ward-six'

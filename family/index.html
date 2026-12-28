@@ -89,7 +89,14 @@ footer{padding-bottom:calc(98px + env(safe-area-inset-bottom))}
 .kinSide p{margin:20px 0 8px}
 .kinSide .kinMore{width:100%}
 .kin .kicker{color:#8b4427}
-.kinChild{margin:8px 0 10px 20px;border-left:1px solid var(--accent);padding-left:13px}
+.kinChild{list-style:none;margin:0 0 0 15px;padding:0;min-width:0}
+.kinChild li{position:relative;padding:9px 0 0 18px;min-width:0}
+.kinChild li:before{content:"";position:absolute;left:0;top:0;height:100%;border-left:1px solid var(--accent)}
+.kinChild li:last-child:before{height:44px}
+.kinChild li:after{content:"";position:absolute;left:0;top:44px;width:18px;border-top:1px solid var(--accent)}
+.kinChild .person{background:#fffef8}
+.kinChild .kinChild .person{background:#fff3dd}
+@media(max-width:450px){.kinChild{margin-left:8px}.kinChild li{padding-left:12px}.kinChild li:after{width:12px}.kinChild .person{grid-template-columns:29px minmax(0,1fr);padding-right:18px}.kinChild .mark{width:28px;height:28px;font-size:13px}}
 @media(max-width:740px){.kinGrid{grid-template-columns:1fr;gap:16px}.kinSide{padding:15px}.kinRow{padding-left:14px}.kinRow:before,.kinRow:last-child:before{width:14px}.kinRow .name{font-size:17px}.kinRow .person{padding-left:8px;gap:2px 6px}.group{display:grid;grid-template-columns:repeat(3,1fr);border-radius:20px}.group button{font-size:14px;min-height:40px}}
 </style></head>
 <body id="top"><header><a class="brand" href="#top"><svg viewBox="0 0 42 44" fill="currentColor" aria-hidden="true"><path d="M20 38V19h2v19l11 4H9zM21 31 5 20l16 8 15-11-14 15z"/><ellipse cx="21" cy="10" rx="4" ry="9"/><ellipse cx="11" cy="15" rx="4" ry="9" transform="rotate(-40 11 15)"/><ellipse cx="31" cy="13" rx="4" ry="9" transform="rotate(40 31 13)"/><ellipse cx="8" cy="28" rx="7" ry="3" transform="rotate(25 8 28)"/><ellipse cx="34" cy="27" rx="8" ry="3" transform="rotate(-25 34 27)"/></svg>The Family Archive</a>
@@ -694,4 +701,4 @@ footer{padding-bottom:calc(98px + env(safe-area-inset-bottom))}
 </section></main>
 <footer><span>Compiled by Darnell Keith Adrian Williams · Imagined river landscape</span><a href="#top">Back to top ↑</a></footer>
 <dialog id="modal" aria-labelledby="title"><button id="close" aria-label="Close">×</button><div id="content"></div></dialog>
-<script src="archive.js?v=100"></script></body></html>
+<script src="archive.js?v=101"></script></body></html>

@@ -17,7 +17,11 @@ kim:['Kim Charlene Williams','Mother','s','Born Kim Charlene Simmons in Georgeto
 dad:['Darnell Keith Williams','Father','w','Gwen’s son remembers his great-grandmother Mattie and growing up close to his cousins. His recollections helped us trace the Williams surname through Gwen and Naomi. In Florence on New Year’s Day 2023, he told the congregation he and Charlene would celebrate 30 years of marriage on March 20. He and Charlene studied at the old Holmes campus at Buncombe Street and Briggs Avenue in Greenville. He remembers tasting curry for the first time when Charlene cooked for him. He remembers Dr. Richard Waters as both their professor and the minister who married them. He remembers finding faith at 16 in Cleveland and feeling called to ministry at 19. He recalls that Bishop Robert L. Chapman ordained him. The National Black Fellowship dates his ordination to 1992. He earned a pastoral ministry degree at Holmes, served with Charlene in Ohio, turned his Doctor of Ministry project into Wings to Rise and became North Central University’s president in 2025. He served as executive treasurer and vice president of the National Black Fellowship before becoming its president in January 2025. A week after his September 26 inauguration, he thanked the university community on behalf of Charlene and himself.','gwen larry jason kim me'],
 me:['Darnell Keith Adrian Williams','Family storyteller','s','Also known as Adrian or Darnell Jr. Born in Columbus, Ohio. His mother’s 2019 conference biography mentions he was in college while his parents pastored in Lima. At ADVANCE 2026, the conference his dad hosted, Adrian led a workshop on AI and the church. His mom spoke about passing faith to the next generation. This archive began with questions about the people behind the family names, a few Ancestry screenshots and messages from Dad.','kim dad'],
 jason:['Jason Williams','Uncle J · Dad’s brother','w','Adrian identifies Jason as his dad’s younger brother, about five years his junior. In a chapel talk Darnell remembers looking for his younger brother’s bicycle in Cleveland. We’ve tentatively matched the nickname Uncle J to Jason.','dad'],
-deb:['Debbie Thompson','Mom’s sibling','s','One of the siblings Kim’s family remembers. We would love to add a story about their childhood.','kim mit troy'],
+deb:['Debbie Thompson','Kim’s sister','s','Debbie and Kim are sisters. Adrian remembers three children in Aunt Debbie’s family, Althea, Gabrielle and Marcia. Marcia’s daughter Sariah is Debbie’s granddaughter.','kim althea gabrielle marcia mit troy'],
+althea:['Althea','Debbie’s child · First cousin','s','Althea, Gabrielle and Marcia are Aunt Debbie’s children. Their mother and Adrian’s mother, Kim, are sisters.','deb gabrielle marcia kim'],
+gabrielle:['Gabrielle','Debbie’s child · First cousin','s','Gabrielle is one of Adrian’s cousins through his mother Kim. Althea and Marcia are Gabrielle’s siblings.','deb althea marcia kim'],
+marcia:['Marcia','Debbie’s child · First cousin','s','Marcia is Sariah Edwards’s mother. Her mother, Debbie Thompson, is Kim’s sister. That makes Marcia and Adrian first cousins.','sariah deb althea gabrielle kim'],
+sariah:['Sariah Edwards','Marcia’s daughter','s','Sariah is Debbie Thompson’s granddaughter through Marcia. Adrian and Marcia are first cousins, so Sariah and Adrian are first cousins once removed.','marcia deb althea gabrielle'],
 mit:['Mitchin Simmons','Mom’s sibling','s','Kim’s sibling. Two church publications list a Mitchin Simmons in Barbados. One gives the middle initial O. We’re checking whether the entries refer to the person our family remembers.','kim deb troy'],
 troy:['Troy Simmons','Mom’s sibling','s','Part of Kim’s large family. A photo with the siblings’ names would help fill in this branch.','kim deb mit'],
 naomi:['Naomi Williams','Great-grandmother','w','Mother of Gwendolyn and Betty. In a 2021 chapel talk, Darnell Keith named Naomi as his grandmother. Family members remember her brother as Uncle Bud and her sister as Mattie Francis. A likely 1950 census match places Naomi at a nursing home as an attendant. The 1954 and 1955 Cleveland directories put a Naomi at the family’s 1950 address and list her work for the County Welfare Department. A 1974 listing for an office worker with the same employer may also be hers. A possible December 29, 1911 birthday fits her census age. A February 1978 notice mentions Betty. We’re checking whether both records belong to her.','mattie will gwen betty bud francis'],
@@ -35,7 +39,7 @@ francis:['Mattie Francis Williams','Great-grandaunt','w','Naomi’s sister died 
 const $=s=>document.querySelector(s),diagram=$('#diagram'),modal=$('#modal'),content=$('#content')
 function card(id,extra=''){
  const [n,r,c]=people[id],a=n.split(' ')
- return '<button class="person '+c+' '+extra+'" data-id="'+id+'"><span class="plus" aria-hidden="true">+</span><span class="mark" aria-hidden="true">'+(id==='unknown'?'?':a[0][0]+a.at(-1)[0])+'</span><span class="name">'+n+'</span><span class="rel">'+r+'</span></button>'
+ return '<button class="person '+c+' '+extra+'" data-id="'+id+'"><span class="plus" aria-hidden="true">+</span><span class="mark" aria-hidden="true">'+(id==='unknown'?'?':a.length===1?a[0][0]:a[0][0]+a.at(-1)[0])+'</span><span class="name">'+n+'</span><span class="rel">'+r+'</span></button>'
 }
 const rossKin={ruby:'Ruby Ross',yvonne:'Yvonne David',valerie:'Valerie Ross',monica:'Monica Ross',felicia:'Felicia Richards',rudolph:'Rudolph Ross'}
 for(const [id,name] of Object.entries(rossKin)){
@@ -43,7 +47,7 @@ for(const [id,name] of Object.entries(rossKin)){
  people[id]=[name,'Bishop Ross’s '+role,'s','Bishop Burton Alphonso Ross Sr.’s obituary names '+name+' as his '+role+'. The family is still tracing how Charlene’s parents connect to this generation.','ross '+Object.keys(rossKin).filter(k=>k!==id).join(' ')]
 }
 people.ross[4]+=' '+Object.keys(rossKin).join(' ')
-const kinChildren={kim:['me'],dad:['me'],deb:[],mit:[],troy:[],jason:[]}
+const kinChildren={kim:['me'],dad:['me'],deb:['althea','gabrielle','marcia'],marcia:['sariah'],mit:[],troy:[],jason:[]}
 function contribute(topic,label,ref='cousins'){
  const args=new URLSearchParams({action:'story',about:topic,from:ref})
  return '<a class="kinMore" rel="noreferrer" href="'+$('#share').href+'#'+args+'">'+label+'</a>'
@@ -52,9 +56,13 @@ function kinTools(id,ref){
  const name=people[id][0]
  return '<div class="kinTools">'+contribute(name+' — children and their families','+ Add children',ref)+contribute(name+' — partner or spouse','+ Add partner',ref)+'</div>'
 }
+function descendants(id){
+ const kids=kinChildren[id]||[]
+ if(!kids.length)return ''
+ return '<ul class="kinChild" aria-label="Children of '+people[id][0]+'">'+kids.map(k=>'<li>'+card(k)+descendants(k)+'</li>').join('')+'</ul>'
+}
 function kinRow(id){
- const kids=kinChildren[id]
- return '<div class="kinRow">'+card(id)+(kids.length?'<div class="kinChild">'+kids.map(k=>card(k)).join('')+'</div>':'')+kinTools(id,'cousins')+'</div>'
+ return '<div class="kinRow">'+card(id)+descendants(id)+kinTools(id,'cousins')+'</div>'
 }
 function kinSide(mom){
  const parent=mom?'kim':'dad',name=mom?'Kim':'Darnell'
@@ -128,6 +136,10 @@ const questions={
  unknown:'What did the family call Kim’s father? If you remember a uniform or letter, what year and unit name do you recall?',
  kim:'Who studied with Charlene in the Caribbean, and which year did they finish?',
  mit:'What name did Mitchin use at church? Which congregation or town do you remember?',
+ althea:'What did everyone call Althea? Who else belongs on this branch?',
+ gabrielle:'What surname does Gabrielle use? What’s a story you remember about the siblings?',
+ marcia:'What do you remember about Marcia and Sariah together?',
+ sariah:'What does Sariah call her grandmother Debbie?',
  deb:'Which brothers and sisters grew up together with Debbie in Georgetown?',
  troy:'Who can you name in an old photo of Troy and his siblings? Where was it taken?',
  ross:'Through which relative did Charlene know Burton as her uncle?',
@@ -460,7 +472,7 @@ function profile(id){
  const fix=correction(n,'person-'+id)
  fix.className='pill'
  actions.append($('#remember'),fix,link)
- if(['deb','mit','troy','jason'].includes(id))actions.insertAdjacentHTML('beforeend',kinTools(id,'person-'+id))
+ if(['deb','mit','troy','jason','althea','gabrielle','marcia'].includes(id))actions.insertAdjacentHTML('beforeend',kinTools(id,'person-'+id))
  if(id==='kim'||id==='dad')actions.insertAdjacentHTML('beforeend',contribute(n+' — siblings and their families','+ Add family','person-'+id))
  box.append(label,question,actions)
  content.querySelector('p').after(box)

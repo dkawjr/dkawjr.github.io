@@ -260,11 +260,11 @@ function profile(id){
   song.onclick=()=>modal.close()
   $('#remember').parentElement.prepend(song)
  }
- if(['paul','andrew','dexter','bernice'].includes(id)){
+ if(['paul','andrew','mark','dexter','bernice'].includes(id)){
   const wedding=document.createElement('a')
   wedding.className='pill'
-  wedding.href='#paul-wedding'
-  wedding.textContent='Hear the Florence recordings'
+  wedding.href=id==='mark'?'#mark-drums':id==='dexter'?'#wave':'#paul-wedding'
+  wedding.textContent=id==='mark'?'Who played the drums?':id==='dexter'?'Hear the birthday greeting':'Hear the Florence recordings'
   wedding.onclick=()=>modal.close()
   $('#remember').parentElement.append(wedding)
  }

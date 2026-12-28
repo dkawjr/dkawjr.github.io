@@ -506,7 +506,7 @@ function correction(topic,ref,excerpt=''){
 function contextFor(node){
  const person=node.closest('[data-id]')?.dataset.id
  if(person&&Object.hasOwn(people,person))return [people[person][0],'person-'+person]
- const area=node.closest('details,article.story,.album figure,section,.hero,footer,header')||document.body
+ const area=node.closest('details,.loreCard,article.story,.album figure,section,.hero,footer,header')||document.body
  const subject=area.querySelector('summary,h3,h2,figcaption .kicker,h1')?.textContent.trim()||'Family archive'
  return [subject,area.closest('[id]')?.id||'top']
 }
@@ -522,6 +522,9 @@ for(const area of document.querySelectorAll('article.story,details,.album figure
  button.onclick=()=>{document.body.append(target);target.click();target.remove()}
  if(anchor.matches('figcaption'))anchor.append(button)
  else anchor.after(button)
+}
+for(const card of document.querySelectorAll('.loreCard')){
+ card.querySelector('.loreLinks').append(correction(...contextFor(card)))
 }
 const dock=$('#helpDock'),pick=$('#pickFix'),cancel=$('#cancelFix'),invite=$('#contribute')
 function dockPosition(){

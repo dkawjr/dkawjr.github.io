@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "Our Roots · The Family Archive",
+  "short_name": "Our Roots",
+  "description": "Explore the Williams and Simmons family tree, stories and historical records.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf6ea",
+  "theme_color": "#123e39",
+  "icons": [
+    {"src":"icon-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"icon-512.png","sizes":"512x512","type":"image/png"},
+    {"src":"maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ],
+  "shortcuts": [
+    {"name":"Explore the family tree","url":"./#tree"},
+    {"name":"Meet the cousins","url":"./#cousins"},
+    {"name":"Cool Lore","url":"./#cool-lore"}
+  ]
+}

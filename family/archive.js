@@ -1,6 +1,6 @@
 const people={
 bessie:['Bessie M. Hendrix','Will’s cousin in the 1920 census','w','Born in Georgia, Bessie lived with Will L. and Mattie Williams in Anniston. The census lists Alabama as the birthplace of both her parents. She and Mattie both earned wages as laundresses. Her index card calls her Will’s cousin. The cards give her age as 18 and the National Archives transcription gives 16. We’re still looking for their shared ancestors.','will'],
-bernice:['Bernice Camille Babbs','Bishop Ross’s wife','s','Bernice married Burton Alphonso Ross in 1962. His obituary calls her his “precious find.” Together they helped start and pastor about eight churches over more than fifty years, including New Life Assembly of God in Florence, South Carolina. We’re still tracing how this couple connects to Charlene’s parents. Their son Andrew learned to teach Sunday school under his father’s guidance.','ross andrew'],
+bernice:['Bernice Camille Babbs','Bishop Ross’s wife','s','Bernice married Burton Alphonso Ross in 1962. His obituary calls her his “precious find.” Together they helped start and pastor about eight churches over more than fifty years, including New Life Assembly of God in Florence, South Carolina. We’re still tracing how this couple connects to Charlene’s parents. Their eldest son Andrew remembered Bernice telling Bible stories on Saturday mornings and counting the children as the family grew to eleven.','ross andrew'],
 ruth:['Ruth','Andrew’s sister · Remembered in 2021','s','On his birthday in 2014, Andrew heard his sister Ruth sing Happy Birthday to him. He recalled that she died a week later on March 10. He shared the memory on Mother’s Day seven years later. We don’t yet know Ruth’s surname.','andrew'],
 andrew:['Burton Andrew Ross Jr.','Bishop Ross’s son','s','Born in Guyana to Bishop Burton and Bernice Ross, Andrew taught Sunday school before becoming a youth pastor. Andrew described himself as the eldest of eleven. He remembered his sister Ruth singing to him on his birthday. His younger brother Paul went on to lead One Church in Lima. Andrew and his wife, Dr. Chakeva Ross, have four children. Andrew was the pastor at New Life in Florence when a fire destroyed the building in 2016. He remembered the seven people baptized there the day before. His father, Bishop Ross, had died three years earlier. Andrew’s account describes how much the congregation still missed him.','ross bernice chakeva paul ruth mark dexter'],
 chakeva:['Dr. Chakeva Ross','Andrew’s wife','s','Dr. C serves as executive pastor at The Assembly in Florence. Her Bless-A-Buddy program provides school supplies, winter coats and haircuts for children. She and Andrew have four children.','andrew'],
@@ -71,7 +71,7 @@ const branches=[[],[
 ['Will’s cousin in Anniston · 1920','bessie'],['Dad','dad'],['Storyteller','me']],
 [['Mom’s parents','ear unknown'],['Mom’s uncle · Family connection under study','ross'],['Mom','kim'],['Storyteller','me']],
 [['Grandfather','larry'],['His son','dad'],['Storyteller','me']],
-[['Charlene’s uncle · Bishop Ross of Florence and his wife','ross bernice'],['His five sisters and brother · Named in his obituary','ruby yvonne valerie monica felicia rudolph'],['Mark and Dexter · Pictured with Paul in 1988','mark dexter'],['Paul and Fior · Paul calls Andrew his oldest brother','paul fior'],['Burton and Bernice’s son Andrew and his wife · Parents of four','andrew chakeva'],['Andrew’s sister · Remembered in his Mother’s Day message','ruth'],['Charlene · Which parent connects her to Bishop Ross is still unknown','kim']]]
+[['Charlene’s uncle · Bishop Ross of Florence and his wife','ross bernice'],['His five sisters and brother · Named in his obituary','ruby yvonne valerie monica felicia rudolph'],['Eleven children · Mark and Dexter pictured with Paul in 1988','mark dexter'],['Paul and Fior · Paul calls Andrew his oldest brother','paul fior'],['Burton and Bernice’s son Andrew and his wife · Parents of four','andrew chakeva'],['Andrew’s sister · Remembered in his Mother’s Day message','ruth'],['Charlene · Which parent connects her to Bishop Ross is still unknown','kim']]]
 function cards(ids){return '<div class="leaf">'+ids.map(id=>card(id)).join('')+'</div>'}
 function branch(i){return branches[i].map(([title,ids])=>'<div class="generation"><h3>'+title+'</h3>'+cards(ids.split(' '))+'</div>').join('')}
 const find=$('#find')
@@ -213,6 +213,14 @@ function profile(id){
   wages.textContent='The family laundry work'
   wages.onclick=()=>modal.close()
   $('#remember').parentElement.append(wages)
+ }
+ if(['bernice','ross','andrew','ruth','paul','mark','dexter'].includes(id)){
+  const story=document.createElement('a')
+  story.href='#ross-saturdays'
+  story.className='pill'
+  story.textContent='Remember the eleven children'
+  story.onclick=()=>modal.close()
+  $('#remember').parentElement.append(story)
  }
  if(id==='andrew'||id==='ruth'){
   const song=document.createElement('a')

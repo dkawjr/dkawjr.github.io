@@ -1,0 +1,14 @@
+# Our Roots for iPhone
+
+Open OurRoots.xcodeproj in Xcode on a Mac. Keep the adjacent family directory. Run on an iOS 16 or newer simulator. No server key is bundled in this project.
+
+The directory ships with a snapshot and checks the published family/people.json whenever it becomes active. Pull down for a manual refresh. Profile sharing uses links to the live tree. Stories and contributions open in Safari’s in-app viewer. The family form handles submissions separately. Nothing is submitted automatically by the iPhone app.
+
+## Preparing a TestFlight build
+
+1. In Xcode Settings, sign into your Apple Developer Program account. In Signing & Capabilities select your team. Use the registered bundle ID for the app. The default is io.github.dkawjr.OurRoots.
+2. In App Store Connect create the iOS app using that same ID if it does not yet exist. Confirm the app name is available. Set the target build number higher than any previous upload.
+3. Select Any iOS Device, then Product → Archive. In Organizer choose Distribute App → App Store Connect → Upload. Keep private keys and credentials out of GitHub.
+4. Once Apple finishes processing, add the build to an internal group in TestFlight. For family members outside the team, complete the beta details and submit for external beta review, then enable a public invite link or invite testers individually. Builds expire after 90 days.
+
+When profiles change run `node ios/export.cjs` from the repository root and commit family/people.json alongside family/archive.js. Website changes and profile refreshes are independent of native app releases.

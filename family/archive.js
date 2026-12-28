@@ -144,7 +144,7 @@ const questions={
  sariah:'What does Sariah call her grandmother Debbie?',
  deb:'Which brothers and sisters grew up together with Debbie in Georgetown?',
  troy:'Who can you name in an old photo of Troy and his siblings? Where was it taken?',
- ross:'Through which relative did Charlene know Burton as her uncle?',
+ ross:'Through which relative did Charlene know Burton as her uncle? If you heard him preach in Guyana, where was it and about what year?',
  bernice:'What do you remember about Bernice and Burton’s first congregation together?',
  chakeva:'What do you remember about Andrew and Chakeva’s work together in Florence?',
  andrew:'What story did Andrew tell about his parents’ early years in Guyana?',

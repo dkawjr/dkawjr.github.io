@@ -135,7 +135,7 @@ const questions={
  puttin:'What was Puttin’s full name, and who gave him that nickname?',
  larry:'Does anyone remember Larry’s hometown or branch of service? Please leave out service numbers.',
  ear:'What surname did Earleen grow up with? Who used that name, and where did you hear or see it?',
- unknown:'What do you remember about Joel Simmons? If you remember a uniform or letter, what year and unit name do you recall?',
+ unknown:'What do you remember about Joel Simmons? If someone who served with him wrote to the family, who signed the letter? Do you remember a year or unit name?',
  kim:'Who studied with Charlene in the Caribbean, and which year did they finish?',
  mit:'What name did Mitchin use at church? Which congregation or town do you remember?',
  althea:'What did everyone call Althea? Who else belongs on this branch?',

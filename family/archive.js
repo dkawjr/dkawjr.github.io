@@ -188,6 +188,14 @@ function profile(id){
   home.onclick=()=>modal.close()
   $('#remember').parentElement.append(home)
  }
+ if(id==='mattie'){
+  const dates=document.createElement('a')
+  dates.href='#february-clue'
+  dates.className='pill'
+  dates.textContent='Does a February birthday fit?'
+  dates.onclick=()=>{modal.close();reveal('february-clue')}
+  $('#remember').parentElement.append(dates)
+ }
  if(id==='mattie'||id==='will'){
   const week=document.createElement('a')
   week.href='#mattie-at-home'

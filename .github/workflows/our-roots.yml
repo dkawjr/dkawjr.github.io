@@ -1,0 +1,18 @@
+name: Our Roots iPhone build
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['ios/**', 'family/people.json', 'family/archive.js', '.github/workflows/our-roots.yml']
+permissions:
+  contents: read
+jobs:
+  simulator:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node ios/export.cjs && git diff --exit-code -- family/people.json
+      - run: xcodebuild -project ios/OurRoots.xcodeproj -scheme OurRoots -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -configuration Release CODE_SIGNING_ALLOWED=NO build

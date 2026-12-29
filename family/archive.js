@@ -366,6 +366,14 @@ function profile(id){
  memory.onclick=()=>modal.close()
  $('#remember').parentElement.prepend(memory)
  }
+ if(id==='kim'||id==='dad'){
+ const professor=document.createElement('a')
+ professor.className='pill'
+ professor.href='#waters'
+ professor.textContent='The professor who married them'
+ professor.onclick=()=>{modal.close();reveal('waters')}
+ $('#remember').parentElement.prepend(professor)
+ }
  if(id==='dad'){
  const project=document.createElement('a')
  project.href='#adviser'

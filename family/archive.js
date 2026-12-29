@@ -252,6 +252,14 @@ function profile(id){
   story.onclick=()=>modal.close()
   $('#remember').parentElement.append(story)
  }
+ if(id==='andrew'){
+  const pond=document.createElement('a')
+  pond.className='pill'
+  pond.href='#andrew-pond'
+  pond.textContent='Andrew’s story of the pond'
+  pond.onclick=()=>{modal.close();reveal('andrew-pond')}
+  content.append(pond)
+ }
  if(id==='andrew'||id==='ruth'){
   const song=document.createElement('a')
   song.className='pill'

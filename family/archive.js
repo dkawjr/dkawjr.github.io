@@ -383,6 +383,12 @@ function profile(id){
  $('#remember').parentElement.prepend(diploma)
  }
  if(id==='kim'||id==='dad'){
+ const travels=document.createElement('a')
+ travels.className='pill'
+ travels.href='#family-travels'
+ travels.textContent='The anniversary cruise, Egypt and Turkey'
+ travels.onclick=()=>{modal.close();reveal('family-travels')}
+ $('#remember').parentElement.prepend(travels)
  const professor=document.createElement('a')
  professor.className='pill'
  professor.href='#waters'

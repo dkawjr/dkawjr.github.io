@@ -129,7 +129,7 @@ const questions={
  betty:'Where did Aunt Betty go to school? What did her friends call her? Do you remember her first job?',
  bud:'Do you remember Uncle Bud’s full name, his birthday or the school he attended? Where did you learn that detail?',
  eve:'What surname did Aunt Evelyn use before she married? Where did she and Bud meet?',
- harvey:'What did Harvey call the plant? Do you remember the shift he worked or how he got there?',
+ harvey:'What did Harvey call the plant? Which gate did he use, and who rode with him?',
  ella:'What name would we find on Ella’s memorial program, and which relatives did it mention?',
  brenda:'What did the cousins do together in Cleveland? Who else was there?',
  puttin:'What was Puttin’s full name, and who gave him that nickname?',
@@ -513,6 +513,14 @@ function profile(id){
  if(id==='kim'||id==='dad')actions.insertAdjacentHTML('beforeend',contribute(n+' — siblings and their families','+ Add family','person-'+id))
  box.append(label,question,actions)
  content.querySelector('p').after(box)
+ if(id==='bud'||id==='harvey'){
+  const mill=document.createElement('a')
+  mill.className='pill'
+  mill.href='#steel-family'
+  mill.textContent='See the mill records and photographs'
+  mill.onclick=()=>modal.close()
+  box.before(mill)
+ }
  if(id==='betty') box.insertAdjacentHTML('beforebegin','<a class="pill" href="#betty-school">Compare the school records</a>')
  if(id==='unknown') box.insertAdjacentHTML('beforebegin','<div class="actions"><a class="pill" href="Joel-Simmons.html">Read the family research</a><a class="pill" href="https://guyaneseonline.wordpress.com/2015/10/29/a-tribute-to-old-soldiers-50th-anniversary-of-the-guyana-defence-force-by-major-general-retd-joseph-g-singh/" rel="noreferrer">Singh’s 2015 tribute</a></div>')
 }

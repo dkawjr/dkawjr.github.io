@@ -597,7 +597,7 @@ function profile(id){
  $('#remember').parentElement.append(marionRecord)
  const mollieRecord=doyle.cloneNode()
  mollieRecord.href='#mollie-1920'
- mollieRecord.textContent='Look for Mollie in Andersonville in 1920'
+ mollieRecord.textContent='Follow the search for Mollie · 1910–1930'
  mollieRecord.onclick=()=>{modal.close();showAges('mollie-1920')}
  $('#remember').parentElement.append(mollieRecord)
  const register=document.createElement('a')

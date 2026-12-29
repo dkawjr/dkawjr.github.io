@@ -126,7 +126,7 @@ const questions={
  naomi:'When did Naomi first come to Cleveland? Is there a letter or photo from those early years with a date or a street name on the back? Do Woodland Avenue, St. Paul’s Spiritual Holiness Church or Scovill Avenue sound familiar?',
  francis:'How did Mattie Francis sign her name? Does anyone remember where she was buried?',
  gwen:'What do you remember about Gwen’s catering business? Is there a dish you still make?',
- betty:'Where did Aunt Betty work? What do you remember about her job?',
+ betty:'Where did Aunt Betty go to school? What did her friends call her? Do you remember her first job?',
  bud:'Do you remember Uncle Bud’s full name, his birthday or the school he attended? Where did you learn that detail?',
  eve:'What surname did Aunt Evelyn use before she married? Where did she and Bud meet?',
  harvey:'What did Harvey call the plant? Do you remember the shift he worked or how he got there?',
@@ -513,10 +513,12 @@ function profile(id){
  if(id==='kim'||id==='dad')actions.insertAdjacentHTML('beforeend',contribute(n+' — siblings and their families','+ Add family','person-'+id))
  box.append(label,question,actions)
  content.querySelector('p').after(box)
+ if(id==='betty') box.insertAdjacentHTML('beforebegin','<a class="pill" href="#betty-school">Compare the school records</a>')
  if(id==='unknown') box.insertAdjacentHTML('beforebegin','<div class="actions"><a class="pill" href="Joel-Simmons.html">Read the family research</a><a class="pill" href="https://guyaneseonline.wordpress.com/2015/10/29/a-tribute-to-old-soldiers-50th-anniversary-of-the-guyana-defence-force-by-major-general-retd-joseph-g-singh/" rel="noreferrer">Singh’s 2015 tribute</a></div>')
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-id],[data-parent]');if(b)profile(b.dataset.id||b.dataset.parent)})
 $('#close').onclick=()=>modal.close()
+modal.addEventListener("click",e=>{if(e.target.closest('a[href="#betty-school"]'))modal.close()})
 modal.onclick=e=>{if(e.target===modal&&e.clientX<modal.getBoundingClientRect().left)modal.close()}
 function showAges(key='will-ages'){
  $('#generations').open=true

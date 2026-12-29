@@ -464,7 +464,7 @@ function profile(id){
  const davis=document.createElement('a')
  davis.className='pill'
  davis.href='#davisville'
- davis.textContent='Compare the two Martha Williams entries'
+ davis.textContent='Two Marthas and the clues from Pearl and Major'
  davis.onclick=()=>{modal.close();showAges('davisville')}
  ages.after(davis)
  const voter=document.createElement('a')

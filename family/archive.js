@@ -392,7 +392,7 @@ function profile(id){
  const panel=document.createElement('a')
  panel.className='pill'
  panel.href='#life-questions'
- panel.textContent='Charlene on WTLW’s Life Questions'
+ panel.textContent='Charlene on Life Questions · Four TV listings'
  panel.onclick=()=>{modal.close();reveal('life-questions')}
  $('#remember').parentElement.prepend(panel)
  }

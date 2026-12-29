@@ -332,7 +332,7 @@ function profile(id){
   if(id==='will'||id==='mattie'){
    const neighbors=cardLink.cloneNode()
    neighbors.href='#neighbors'
-   neighbors.textContent='Compare the Anniston neighbors'
+   neighbors.textContent='Anniston neighbors · A congressman on the same page'
    neighbors.onclick=()=>modal.close()
    cardLink.after(neighbors)
   }

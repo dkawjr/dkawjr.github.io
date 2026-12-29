@@ -383,6 +383,12 @@ function profile(id){
  $('#remember').parentElement.prepend(diploma)
  }
  if(id==='kim'||id==='dad'){
+ const ohio=document.createElement('a')
+ ohio.className='pill'
+ ohio.href='#ohio-pastors'
+ ohio.textContent='28 years together as pastors in Ohio'
+ ohio.onclick=()=>{modal.close();reveal('ohio-pastors')}
+ $('#remember').parentElement.prepend(ohio)
  const prayer=document.createElement('a')
  prayer.className='pill'
  prayer.href='#charlene-prays'

@@ -260,6 +260,14 @@ function profile(id){
   pond.onclick=()=>{modal.close();reveal('andrew-pond')}
   content.append(pond)
  }
+ if(id==='ross'||id==='bernice'){
+  const memory=document.createElement('a')
+  memory.className='pill'
+  memory.href='#mother-ross'
+  memory.textContent='Mother Ross’s Sunday question'
+  memory.onclick=()=>{modal.close();reveal('mother-ross')}
+  content.append(memory)
+ }
  if(id==='andrew'||id==='ruth'){
   const song=document.createElement('a')
   song.className='pill'

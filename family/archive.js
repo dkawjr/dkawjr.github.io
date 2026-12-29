@@ -316,6 +316,14 @@ function profile(id){
  $('#remember').parentElement.append(bee,oxford)
  $('#remember').parentElement.prepend(census)
  }
+ if(['will','mattie','naomi','betty'].includes(id)){
+  const oxford=document.createElement('a')
+  oxford.className='pill'
+  oxford.href='#oxford-1940'
+  oxford.textContent='1940 · Could this be Naomi and Betty?'
+  oxford.onclick=()=>modal.close()
+  $('#remember').parentElement.prepend(oxford)
+ }
  if(['will','mattie','naomi','bud','francis'].includes(id)){
  const cardLink=document.createElement('a')
  cardLink.href='#anniston'

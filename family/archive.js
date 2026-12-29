@@ -383,6 +383,12 @@ function profile(id){
  $('#remember').parentElement.prepend(diploma)
  }
  if(id==='kim'||id==='dad'){
+ const prayer=document.createElement('a')
+ prayer.className='pill'
+ prayer.href='#charlene-prays'
+ prayer.textContent='Charlene leads prayer in Lakeville'
+ prayer.onclick=()=>{modal.close();reveal('charlene-prays')}
+ $('#remember').parentElement.prepend(prayer)
  const travels=document.createElement('a')
  travels.className='pill'
  travels.href='#family-travels'

@@ -389,6 +389,12 @@ function profile(id){
  diploma.textContent='Charlene’s diploma in Trinidad'
  diploma.onclick=()=>{modal.close();reveal('trinidad')}
  $('#remember').parentElement.prepend(diploma)
+ const panel=document.createElement('a')
+ panel.className='pill'
+ panel.href='#life-questions'
+ panel.textContent='Charlene on WTLW’s Life Questions'
+ panel.onclick=()=>{modal.close();reveal('life-questions')}
+ $('#remember').parentElement.prepend(panel)
  }
  if(id==='kim'||id==='dad'){
  const meeting=document.createElement('a')

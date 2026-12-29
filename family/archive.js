@@ -400,7 +400,7 @@ function profile(id){
  const ohio=document.createElement('a')
  ohio.className='pill'
  ohio.href='#ohio-pastors'
- ohio.textContent='28 years together as pastors in Ohio'
+ ohio.textContent='28 years as pastors · TV, radio and meals'
  ohio.onclick=()=>{modal.close();reveal('ohio-pastors')}
  $('#remember').parentElement.prepend(ohio)
  const prayer=document.createElement('a')

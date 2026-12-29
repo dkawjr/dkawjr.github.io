@@ -412,7 +412,7 @@ function profile(id){
  const honors=document.createElement('a')
  honors.className='pill'
  honors.href='#holmes-honors'
- honors.textContent='Charlene’s award and Darnell’s studies'
+ honors.textContent='Holmes · Charlene’s award and graduation records'
  honors.onclick=()=>{modal.close();reveal('holmes-honors')}
  $('#remember').parentElement.prepend(honors)
  const prayer=document.createElement('a')

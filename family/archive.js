@@ -556,7 +556,12 @@ function profile(id){
  actions.className='actions'
  const fix=correction(n,'person-'+id)
  fix.className='pill'
- actions.append($('#remember'),fix,link)
+ const upload=document.createElement('a')
+ upload.className='pill'
+ upload.rel='noreferrer'
+ upload.href=$('#uploadRecords').href+'&about='+encodeURIComponent(n)+'&from=person-'+id
+ upload.textContent='Add photos or records'
+ actions.append($('#remember'),upload,fix,link)
  if(['deb','mit','troy','jason','althea','gabrielle','marcia'].includes(id))actions.insertAdjacentHTML('beforeend',kinTools(id,'person-'+id))
  if(id==='kim'||id==='dad')actions.insertAdjacentHTML('beforeend',contribute(n+' — siblings and their families','+ Add family','person-'+id))
  box.append(label,question,actions)
@@ -578,14 +583,14 @@ modal.addEventListener("click",e=>{if(e.target.closest('a[href="#betty-school"]'
 modal.onclick=e=>{if(e.target===modal&&e.clientX<modal.getBoundingClientRect().left)modal.close()}
 function showAges(key='will-ages'){
  $('#generations').open=true
- document.getElementById(key).scrollIntoView({block:key==='bennett-1930'||key==='dothan-1930'||key==='augusta-bryson'||key==='greenville-1910'||key==='greenville-1900'||key==='greenville-1867'||key==='greenville-1870'||key==='greenville-1880'||key==='davisville'||key==='cusseta'||key==='doyle'||key==='schley-1900'||key==='schley-1910'?'start':'center'})
+ document.getElementById(key).scrollIntoView({block:key==='bennett-1930'||key==='dothan-1930'||key==='augusta-bryson'||key==='greenville-1910'||key==='greenville-1900'||key==='greenville-1867'||key==='greenville-1870'||key==='greenville-1880'||key==='davisville'||key==='cusseta'||key==='doyle'||key==='mamie-1892'||key==='schley-1900'||key==='schley-1910'?'start':'center'})
 }
 function route(){
  const key=location.hash.slice(1)
  if(key==='trinidad')reveal(key)
  else if(key==='joel')profile('unknown')
  else if(key==='cousins'){draw(5);$('#cousins').scrollIntoView({block:'start'})}
- else if(key==='will-ages'||key==='bennett-1930'||key==='dothan-1930'||key==='augusta-bryson'||key==='greenville-1910'||key==='greenville-1900'||key==='greenville-1867'||key==='greenville-1870'||key==='greenville-1880'||key==='davisville'||key==='cusseta'||key==='doyle'||key==='schley-1900'||key==='schley-1910')showAges(key)
+ else if(key==='will-ages'||key==='bennett-1930'||key==='dothan-1930'||key==='augusta-bryson'||key==='greenville-1910'||key==='greenville-1900'||key==='greenville-1867'||key==='greenville-1870'||key==='greenville-1880'||key==='davisville'||key==='cusseta'||key==='doyle'||key==='mamie-1892'||key==='schley-1900'||key==='schley-1910')showAges(key)
  else if(key.startsWith('person-')&&Object.hasOwn(people,key.slice(7)))profile(key.slice(7))
  else if(document.getElementById(key)?.tagName==='DETAILS')reveal(key)
 }

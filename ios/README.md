@@ -12,3 +12,13 @@ The directory ships with a snapshot and checks the published family/people.json 
 4. Once Apple finishes processing, add the build to an internal group in TestFlight. For family members outside the team, complete the beta details and submit for external beta review, then enable a public invite link or invite testers individually. Builds expire after 90 days.
 
 When profiles change run `node ios/export.cjs` from the repository root and commit family/people.json alongside family/archive.js. Website changes and profile refreshes are independent of native app releases.
+
+### Upload from a signed-in Mac
+
+Once steps 1 and 2 are complete, you can replace step 3 with the command below. Use a current Xcode release with the iOS SDK Apple requires for uploads. From the repository root, replace the sample team ID and build number with your own. The full checkout also requires Node.js to refresh the bundled profiles.
+
+```sh
+bash ios/testflight.sh ABCDE12345 2
+```
+
+This command uploads to App Store Connect using automatic signing. It may update provisioning profiles. If your registered bundle ID differs, set the OUR_ROOTS_BUNDLE_ID environment variable to the registered value before running it. Use the same bundle ID on subsequent releases. After upload, follow step 4 to make the processed build available to testers. The GitHub simulator check only compiles the app.

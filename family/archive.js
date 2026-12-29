@@ -137,7 +137,7 @@ const questions={
  ear:'What surname did Earleen grow up with? Who used that name, and where did you hear or see it?',
  unknown:'What do you remember about Joel Simmons? If someone who served with him wrote to the family, who signed the letter? Do you remember a year or unit name?',
  kim:'Who studied with Charlene in Trinidad? What date or signature do you remember from her diploma or class photo?',
- mit:'What name did Mitchin use at church? Which congregation or town do you remember?',
+ mit:'What name did Mitchin use at church? Do you remember a congregation, a school or a town where Mitchin lived?',
  althea:'What did everyone call Althea? Who else belongs on this branch?',
  gabrielle:'What surname does Gabrielle use? What’s a story you remember about the siblings?',
  marcia:'What do you remember about Marcia and Sariah together?',

@@ -136,7 +136,7 @@ const questions={
  larry:'Does anyone remember Larry’s hometown or branch of service? Please leave out service numbers.',
  ear:'What surname did Earleen grow up with? Who used that name, and where did you hear or see it?',
  unknown:'What do you remember about Joel Simmons? If someone who served with him wrote to the family, who signed the letter? Do you remember a year or unit name?',
- kim:'Who studied with Charlene in the Caribbean, and which year did they finish?',
+ kim:'Who studied with Charlene in Trinidad? What date or signature do you remember from her diploma or class photo?',
  mit:'What name did Mitchin use at church? Which congregation or town do you remember?',
  althea:'What did everyone call Althea? Who else belongs on this branch?',
  gabrielle:'What surname does Gabrielle use? What’s a story you remember about the siblings?',
@@ -366,6 +366,14 @@ function profile(id){
  memory.onclick=()=>modal.close()
  $('#remember').parentElement.prepend(memory)
  }
+ if(id==='kim'){
+ const diploma=document.createElement('a')
+ diploma.className='pill'
+ diploma.href='#trinidad'
+ diploma.textContent='Charlene’s diploma in Trinidad'
+ diploma.onclick=()=>{modal.close();reveal('trinidad')}
+ $('#remember').parentElement.prepend(diploma)
+ }
  if(id==='kim'||id==='dad'){
  const professor=document.createElement('a')
  professor.className='pill'
@@ -574,7 +582,8 @@ function showAges(key='will-ages'){
 }
 function route(){
  const key=location.hash.slice(1)
- if(key==='joel')profile('unknown')
+ if(key==='trinidad')reveal(key)
+ else if(key==='joel')profile('unknown')
  else if(key==='cousins'){draw(5);$('#cousins').scrollIntoView({block:'start'})}
  else if(key==='will-ages'||key==='bennett-1930'||key==='dothan-1930'||key==='augusta-bryson'||key==='greenville-1910'||key==='greenville-1900'||key==='greenville-1867'||key==='greenville-1870'||key==='greenville-1880'||key==='davisville'||key==='cusseta'||key==='doyle')showAges(key)
  else if(key.startsWith('person-')&&Object.hasOwn(people,key.slice(7)))profile(key.slice(7))

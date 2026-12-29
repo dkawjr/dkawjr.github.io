@@ -84,7 +84,7 @@ function cards(ids){return '<div class="leaf">'+ids.map(id=>card(id)).join('')+'
 function branch(i){return branches[i].map(([title,ids])=>'<div class="generation"><h3>'+title+'</h3>'+cards(ids.split(' '))+'</div>').join('')}
 const find=$('#find')
 function normalize(s){return s.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g,'')}
-const aliases={unknown:'Kim’s father maternal grandfather Joel Simmons',jason:'Uncle J Uncle Jay Jason Williams',bessie:'Hendricks Bessie Hendrix Anniston',bernice:'Bernice Ross Bernice Camille Ross Babbs',andrew:'Andrew Ross Burton A Ross Jr',paul:'Paul Ross Paul O Ross',mark:'Mark Ross',dexter:'Dexter Ross',mit:"Mitchin O. Simmons Barbados",naomi:'Neoma Neomi Williams Anniston Oxanna',ross:'Bishop Burton Alphonso Ross Sr. Guyana Florence',bud:'Uncle Bud William Williams Jr',gwen:'Gwen',kim:'Kim Charlene Simmons Kim Simmons Charlene Simmons Charlene Williams',dad:'Bishop Williams Dr Darnell K Williams Sr',me:'Darnell Jr Adrian Williams',mattie:'Mattie Williams',francis:'Mattie Frances',harvey:'Willie Harvey Williams',eve:'Aunt Evelyn',betty:'Aunt Betty',will:'Willie Williams Anniston Will Williams',puttin:'Puttin',larry:'Larry Darnell Davis veteran Vietnam'}
+const aliases={unknown:'Kim’s father maternal grandfather Joel Simmons',jason:'Uncle J Uncle Jay Jason Williams',bessie:'Hendricks Bessie Hendrix Anniston',bernice:'Bernice Ross Bernice Camille Ross Babbs',andrew:'Andrew Ross Burton A Ross Jr',paul:'Paul Ross Paul O Ross',mark:'Mark Ross',dexter:'Dexter Ross',mit:"Mitchin O. Simmons Barbados",naomi:'Neoma Neomi Williams Anniston Oxanna tray girl nursing home',ross:'Bishop Burton Alphonso Ross Sr. Guyana Florence',bud:'Uncle Bud William Williams Jr',gwen:'Gwen',kim:'Kim Charlene Simmons Kim Simmons Charlene Simmons Charlene Williams',dad:'Bishop Williams Dr Darnell K Williams Sr',me:'Darnell Jr Adrian Williams',mattie:'Mattie Williams',francis:'Mattie Frances',harvey:'Willie Harvey Williams',eve:'Aunt Evelyn',betty:'Aunt Betty',will:'Willie Williams Anniston Will Williams',puttin:'Puttin',larry:'Larry Darnell Davis veteran Vietnam'}
 find.oninput=()=>{
  const q=normalize(find.value)
  if(!q){draw(0);return}
@@ -123,7 +123,7 @@ const questions={
  will:'What did the L in Will’s name stand for? Where did he live or work before the family appeared in Anniston in 1920?',
  mattie:'What did Aunt Betty say about Mattie’s parents, brothers or sisters? Do you remember a sibling’s nickname, or have a photo with the names written on the back?',
  bessie:'How were Bessie and Will cousins? Which relatives did they visit in Georgia?',
- naomi:'When did Naomi first come to Cleveland? Is there a letter or photo from those early years with a date or a street name on the back? Do Woodland Avenue, St. Paul’s Spiritual Holiness Church or Scovill Avenue sound familiar?',
+ naomi:'Does anyone remember the name of the nursing home where Naomi may have worked? When did Naomi first come to Cleveland? Is there a letter or photo from those early years with a date or a street name on the back? Do Woodland Avenue, St. Paul’s Spiritual Holiness Church or Scovill Avenue sound familiar?',
  francis:'How did Mattie Francis sign her name? Does anyone remember where she was buried?',
  gwen:'What do you remember about Gwen’s catering business? Is there a dish you still make?',
  betty:'Where did Aunt Betty go to school? What did her friends call her? Do you remember her first job?',

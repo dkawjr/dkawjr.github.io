@@ -196,6 +196,14 @@ function profile(id){
   dates.onclick=()=>{modal.close();reveal('february-clue')}
   $('#remember').parentElement.append(dates)
  }
+ if(id==='mattie'||id==='naomi'){
+  const register=document.createElement('a')
+  register.href='#cleveland-registers'
+  register.className='pill'
+  register.textContent='Burial records and funeral programs'
+  register.onclick=()=>{modal.close();reveal('cleveland-registers')}
+  $('#remember').parentElement.append(register)
+ }
  if(id==='mattie'||id==='will'){
   const week=document.createElement('a')
   week.href='#mattie-at-home'

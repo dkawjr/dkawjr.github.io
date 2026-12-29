@@ -18,7 +18,7 @@ if ! command -v xcodebuild >/dev/null; then
   echo "This release needs a Mac with Xcode installed and signed in." >&2
   exit 1
 fi
-if [[ -f ../family/archive.js ]]; then
+if [[ -f ../family/archive.js ]] && command -v node >/dev/null; then
   node export.cjs
 fi
 test -s ../family/people.json
@@ -39,6 +39,10 @@ cat > "$out/export.plist" <<PLIST
 <key>uploadSymbols</key><true/>
 </dict></plist>
 PLIST
-xcodebuild -exportArchive -archivePath "$out/OurRoots.xcarchive" \
-  -exportPath "$out/export" -exportOptionsPlist "$out/export.plist" -allowProvisioningUpdates
+if ! xcodebuild -exportArchive -archivePath "$out/OurRoots.xcarchive" \
+  -exportPath "$out/export" -exportOptionsPlist "$out/export.plist" -allowProvisioningUpdates; then
+  echo "Upload failed. Opening the signed archive in Xcode. Check the error above before retrying."
+  open "$out/OurRoots.xcarchive"
+  exit 1
+fi
 echo "Upload command completed. Check processing and tester access in App Store Connect."

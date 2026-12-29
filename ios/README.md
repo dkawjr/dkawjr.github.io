@@ -22,3 +22,7 @@ bash ios/testflight.sh ABCDE12345 2
 ```
 
 This command uploads to App Store Connect using automatic signing. It may update provisioning profiles. If your registered bundle ID differs, set the OUR_ROOTS_BUNDLE_ID environment variable to the registered value before running it. Use the same bundle ID on subsequent releases. After upload, follow step 4 to make the processed build available to testers. The GitHub simulator check only compiles the app.
+
+### First upload shortcut
+
+On the Mac with Xcode signed in, run `bash ios/Upload.command`. The launcher suggests a team when exactly one team ID appears in local signing certificate labels. Check the displayed ID before continuing. If needed, set OUR_ROOTS_TEAM_ID to override it. The default build number is 1. For subsequent uploads set OUR_ROOTS_BUILD to a higher number. If export fails, the launcher opens the signed archive for troubleshooting in Xcode Organizer. Check for an existing app record before creating one. The launcher can use the committed people.json without Node.

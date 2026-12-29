@@ -2,7 +2,7 @@
 const home = self.registration.scope;
 const cacheName = 'our-roots-public-v1';
 const path = name => new URL(name, home).href;
-const core = ['install.js', 'app.js', 'manifest.webmanifest', 'river.webp',
+const core = ['Joel-Simmons.html', 'install.js', 'app.js', 'manifest.webmanifest', 'river.webp',
               'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'maskable-512.png'];
 async function getFresh(url) {
   const res = await fetch(url, {cache: 'no-store', redirect: 'error'});

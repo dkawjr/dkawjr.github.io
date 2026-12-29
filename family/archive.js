@@ -378,7 +378,7 @@ function profile(id){
  const professor=document.createElement('a')
  professor.className='pill'
  professor.href='#waters'
- professor.textContent='The professor who married them'
+ professor.textContent='Their wedding and a portrait of Dr. Waters'
  professor.onclick=()=>{modal.close();reveal('waters')}
  $('#remember').parentElement.prepend(professor)
  }

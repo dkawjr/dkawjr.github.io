@@ -461,6 +461,12 @@ function profile(id){
  ages.textContent='How old was Willie in 1880?'
  ages.onclick=()=>{modal.close();showAges()}
  $('#remember').parentElement.prepend(ages)
+ const davis=document.createElement('a')
+ davis.className='pill'
+ davis.href='#davisville'
+ davis.textContent='Compare the two Martha Williams entries'
+ davis.onclick=()=>{modal.close();showAges('davisville')}
+ ages.after(davis)
  const voter=document.createElement('a')
  voter.className='pill'
  voter.href='#greenville-1867'

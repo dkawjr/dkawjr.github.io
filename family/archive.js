@@ -120,7 +120,7 @@ function reveal(key){
  target.focus({preventScroll:true})
 }
 const questions={
- will:'What did the L in Will’s name stand for? Where did he live or work before the family appeared in Anniston in 1920?',
+ will:'What did the L in Will’s name stand for? Does a family Bible or a marriage record name his parents? Where did he live or work before the family appeared in Anniston in 1920?',
  mattie:'What did Aunt Betty say about Mattie’s parents, brothers or sisters? Do you remember a sibling’s nickname, or have a photo with the names written on the back?',
  bessie:'How were Bessie and Will cousins? Which relatives did they visit in Georgia?',
  naomi:'Do you have a funeral program or cemetery card for Naomi or her mother Mattie? Does anyone remember the name of the nursing home where Naomi may have worked? When did Naomi first come to Cleveland? Is there a letter or photo from those early years with a date or a street name on the back? Do Woodland Avenue, St. Paul’s Spiritual Holiness Church or Scovill Avenue sound familiar?',

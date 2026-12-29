@@ -482,7 +482,7 @@ function profile(id){
  const oxford=document.createElement('a')
  oxford.className='pill'
  oxford.href='#oxford-brothers'
- oxford.textContent='Compare the Oxford brothers'
+ oxford.textContent='Oxford brothers and birthplaces'
  oxford.onclick=()=>{modal.close();reveal('oxford-brothers')}
  $('#remember').parentElement.prepend(oxford)
  const origins=document.createElement('a')

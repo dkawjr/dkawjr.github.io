@@ -123,7 +123,7 @@ const questions={
  will:'What did the L in Will’s name stand for? Where did he live or work before the family appeared in Anniston in 1920?',
  mattie:'What did Aunt Betty say about Mattie’s parents, brothers or sisters? Do you remember a sibling’s nickname, or have a photo with the names written on the back?',
  bessie:'How were Bessie and Will cousins? Which relatives did they visit in Georgia?',
- naomi:'Does anyone remember the name of the nursing home where Naomi may have worked? When did Naomi first come to Cleveland? Is there a letter or photo from those early years with a date or a street name on the back? Do Woodland Avenue, St. Paul’s Spiritual Holiness Church or Scovill Avenue sound familiar?',
+ naomi:'Do you have a funeral program or cemetery card for Naomi or her mother Mattie? Does anyone remember the name of the nursing home where Naomi may have worked? When did Naomi first come to Cleveland? Is there a letter or photo from those early years with a date or a street name on the back? Do Woodland Avenue, St. Paul’s Spiritual Holiness Church or Scovill Avenue sound familiar?',
  francis:'How did Mattie Francis sign her name? Does anyone remember where she was buried?',
  gwen:'What do you remember about Gwen’s catering business? Is there a dish you still make?',
  betty:'Where did Aunt Betty go to school? What did her friends call her? Do you remember her first job?',

@@ -663,14 +663,14 @@ modal.addEventListener("click",e=>{if(e.target.closest('a[href="#betty-school"]'
 modal.onclick=e=>{if(e.target===modal&&e.clientX<modal.getBoundingClientRect().left)modal.close()}
 function showAges(key='will-ages'){
  $('#generations').open=true
- document.getElementById(key).scrollIntoView({block:key==='bennett-1930'||key==='dothan-1930'||key==='augusta-bryson'||key==='greenville-1910'||key==='greenville-1900'||key==='greenville-1867'||key==='greenville-1870'||key==='greenville-1880'||key==='davisville'||key==='naomi-nicholas'||key==='naomi-ray'||key==='naomi-4a'||key==='walter-pearl'||key==='walter-1930'||key==='greenville-road'||key==='greenville-neighbors'||key==='greenville-land'||key==='greenville-acres'||key==='de-armanville'||key==='cusseta'||key==='doyle'||key==='sumter-1900'||key==='mamie-1892'||key==='schley-1900'||key==='schley-1910'||key==='schley-1920'||key==='mollie-1920'?'start':'center'})
+ document.getElementById(key).scrollIntoView({block:key==='bennett-1930'||key==='dothan-1930'||key==='augusta-bryson'||key==='greenville-1910'||key==='greenville-1900'||key==='greenville-1867'||key==='greenville-1870'||key==='greenville-1880'||key==='davisville'||key==='naomi-nicholas'||key==='naomi-ray'||key==='naomi-4a'||key==='walter-pearl'||key==='walter-1930'||key==='greenville-road'||key==='greenville-neighbors'||key==='greenville-land'||key==='greenville-acres'||key==='greenville-homes'||key==='de-armanville'||key==='cusseta'||key==='doyle'||key==='sumter-1900'||key==='mamie-1892'||key==='schley-1900'||key==='schley-1910'||key==='schley-1920'||key==='mollie-1920'?'start':'center'})
 }
 function route(){
  const key=location.hash.slice(1)
  if(key==='trinidad')reveal(key)
  else if(key==='joel')profile('unknown')
  else if(key==='cousins'){if(modal.open)modal.close();draw(5);$('#cousins').scrollIntoView({block:'start'})}
- else if(key==='will-ages'||key==='bennett-1930'||key==='dothan-1930'||key==='augusta-bryson'||key==='greenville-1910'||key==='greenville-1900'||key==='greenville-1867'||key==='greenville-1870'||key==='greenville-1880'||key==='davisville'||key==='naomi-nicholas'||key==='naomi-ray'||key==='naomi-4a'||key==='walter-pearl'||key==='walter-1930'||key==='greenville-road'||key==='greenville-neighbors'||key==='greenville-land'||key==='greenville-acres'||key==='de-armanville'||key==='cusseta'||key==='doyle'||key==='sumter-1900'||key==='mamie-1892'||key==='schley-1900'||key==='schley-1910'||key==='schley-1920'||key==='mollie-1920')showAges(key)
+ else if(key==='will-ages'||key==='bennett-1930'||key==='dothan-1930'||key==='augusta-bryson'||key==='greenville-1910'||key==='greenville-1900'||key==='greenville-1867'||key==='greenville-1870'||key==='greenville-1880'||key==='davisville'||key==='naomi-nicholas'||key==='naomi-ray'||key==='naomi-4a'||key==='walter-pearl'||key==='walter-1930'||key==='greenville-road'||key==='greenville-neighbors'||key==='greenville-land'||key==='greenville-acres'||key==='greenville-homes'||key==='de-armanville'||key==='cusseta'||key==='doyle'||key==='sumter-1900'||key==='mamie-1892'||key==='schley-1900'||key==='schley-1910'||key==='schley-1920'||key==='mollie-1920')showAges(key)
  else if(key.startsWith('person-')&&Object.hasOwn(people,key.slice(7)))profile(key.slice(7))
  else if(document.getElementById(key)?.tagName==='DETAILS')reveal(key)
 }
